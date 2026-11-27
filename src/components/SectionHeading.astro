@@ -7,7 +7,9 @@ interface Props {
   tone?: 'default' | 'inverted';
 }
 const { kicker, title, tone = 'default' } = Astro.props;
-const kickerColor = tone === 'inverted' ? 'text-marigold' : 'text-sun';
+// Label text uses a darker shade than the dashes so small uppercase text stays readable (WCAG 4.5:1).
+const kickerColor = tone === 'inverted' ? 'text-cream' : 'text-sun-text';
+const dashColor = tone === 'inverted' ? 'text-marigold' : 'text-sun';
 const titleColor = tone === 'inverted' ? 'text-cream' : 'text-ink';
 ---
 
@@ -15,7 +17,7 @@ const titleColor = tone === 'inverted' ? 'text-cream' : 'text-ink';
   {
     kicker && (
       <div class={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${kickerColor}`}>
-        <Motif name="dashes" class="h-3 w-3.5 shrink-0" />
+        <Motif name="dashes" class={`h-3 w-3.5 shrink-0 ${dashColor}`} />
         {kicker}
       </div>
     )
