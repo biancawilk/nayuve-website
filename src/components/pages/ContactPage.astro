@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import FormField from '../FormField.astro';
+import Button from '../Button.astro';
+import Motif from '../Motif.astro';
+import { routes, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = useTranslations(lang).contact;
+---
+
+<Layout lang={lang} slug={routes.contact} title={c.title} description={c.intro} flatMenu>
+  <PageHero kicker={c.kicker} title={c.formTitle} body={c.intro} overlap />
+
+  <!-- The form card overlaps the wavy edge of the hero, like the donation box on the homepage -->
+  <section class="relative z-10 mx-auto -mt-24 max-w-5xl px-4 pb-20 sm:-mt-28 sm:px-6">
+    <div class="grid gap-6 lg:grid-cols-[3fr_2fr]">
+      <div class="rounded-card bg-white p-6 shadow-xl shadow-ink/5 sm:p-8">
+        <!-- Sent with JavaScript to the same backend as the previous site (see src/lib/contactForm.ts) -->
+        <form id="contact-form" class="flex flex-col gap-5" data-sending={c.form.sending}>
+          <FormField kind="text" id="name" name="name" label={`${c.form.name} *`} required />
+          <FormField kind="email" id="email" name="email" label={`${c.form.email} *`} required />
+          <FormField kind="tel" id="phone" name="phone" label={c.form.phone} />
+          <FormField
+            kind="select"
+            id="reason"
+            name="reason"
+            label={`${c.form.reason} *`}
+            options={c.form.reasonOptions}
+            required
+          />
+          <FormField kind="textarea" id="message" name="message" label={`${c.form.message} *`} required />
+          <p id="contact-error" role="alert" class="hidden rounded-2xl bg-sun-tint px-4 py-3 text-sm font-semibold text-sun-text">
+            {c.form.error}
+          </p>
+          <Button variant="primary" type="submit" class="self-start">{c.form.submit}</Button>
+        </form>
+
+        <div id="contact-success" class="hidden flex-col items-start gap-4 py-6" role="status" tabindex="-1">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full bg-marigold text-royal-dark">
+            <Motif name="rays" class="h-7 w-8" />
+          </span>
+          <h2 class="font-heading text-2xl font-bold text-ink">{c.form.successTitle}</h2>
+          <p class="text-base leading-relaxed text-body">{c.form.successBody}</p>
+          <button type="button" id="contact-again" class="font-bold text-royal underline underline-offset-4 hover:text-royal-dark">
+            {c.form.sendAnother}
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <div class="relative flex flex-col gap-4 overflow-hidden rounded-card bg-sky-tint p-8 shadow-xl shadow-ink/5">
+          <Motif name="spiral" class="pointer-events-none absolute right-5 bottom-5 h-14 w-14 text-royal/20" />
+          <h2 class="font-heading text-2xl font-bold text-royal">{c.infoTitle}</h2>
+          <p class="text-sm leading-relaxed text-body">{c.infoIntro}</p>
+          <div class="flex flex-col gap-3">
+            {
+              c.infoRows.map((row) => (
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-muted">{row.label}</div>
+                  {'href' in row && row.href ? (
+                    <a href={row.href} target="_blank" rel="noopener" class="text-base font-semibold text-royal hover:underline">
+                      {row.value}
+                    </a>
+                  ) : (
+                    <div class="text-base text-body">{row.value}</div>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 rounded-card border border-border-soft bg-white p-8">
+          <Motif name="rays" class="h-7 w-8 text-marigold" />
+          <h2 class="font-heading text-lg font-bold text-ink">{c.responseTitle}</h2>
+          <p class="text-sm leading-relaxed text-body">{c.responseNote}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { sendContactMessage } from '../../lib/contactForm';
+
+    const params = new URLSearchParams(window.location.search);
+    const motivo = params.get('motivo');
+    if (motivo) {
+      const select = document.getElementById('reason') as HTMLSelectElement | null;
+      if (select) select.value = motivo;
+    }
+    // Pre-filled message, e.g. from the homepage donation box
+    const mensaje = params.get('mensaje');
+    const textarea = document.getElementById('message') as HTMLTextAreaElement | null;
+    if (mensaje && textarea && !textarea.value) textarea.value = mensaje;
+
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const error = document.getElementById('contact-error');
+    const success = document.getElementById('contact-success');
+    const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const submitLabel = submit?.textContent ?? '';
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form || !submit) return;
+      const data = new FormData(form);
+      const value = (name: string) => String(data.get(name) ?? '').trim();
+      error?.classList.add('hidden');
+      submit.disabled = true;
+      submit.textContent = form.dataset.sending ?? submitLabel;
+      try {
+        await sendContactMessage({
+          nombre: value('name'),
+          email: value('email'),
+          telefono: value('phone'),
+          motivo: value('reason'),
+          mensaje: value('message'),
+        });
+        form.reset();
+        form.classList.add('hidden');
+        success?.classList.replace('hidden', 'flex');
+        success?.focus();
+      } catch (err) {
+        console.error('Error submitting form:', err);
+        error?.classList.remove('hidden');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = submitLabel;
+      }
+    });
+
+    document.getElementById('contact-again')?.addEventListener('click', () => {
+      success?.classList.replace('flex', 'hidden');
+      form?.classList.remove('hidden');
+    });
+  </script>
+</Layout>

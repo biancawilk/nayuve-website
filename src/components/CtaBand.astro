@@ -1,0 +1,29 @@
+---
+/** Blue closing call-to-action with logo patterns. The default slot is the body text. */
+import Button from './Button.astro';
+import Motif from './Motif.astro';
+
+interface Props {
+  title: string;
+  cta?: string;
+  href?: string;
+}
+const { title, cta, href } = Astro.props;
+---
+
+<section class="mx-auto max-w-5xl px-4 pb-20 sm:px-6">
+  <div class="relative flex flex-col items-center gap-4 overflow-hidden rounded-card bg-royal px-8 pt-16 pb-14 text-center">
+    <Motif name="band" class="absolute inset-x-0 top-0 h-4 text-marigold opacity-80" />
+    <Motif name="spiral" class="pointer-events-none absolute -bottom-8 -left-8 h-36 w-36 text-cream/10" />
+    <Motif name="rays" class="absolute top-10 right-8 hidden h-9 w-11 rotate-[18deg] text-marigold sm:block" />
+    <h2 class="relative font-heading text-2xl font-bold text-cream sm:text-3xl">{title}</h2>
+    <p class="relative mx-auto max-w-xl text-base leading-relaxed text-cream/85"><slot /></p>
+    {
+      cta && href && (
+        <div class="relative flex justify-center pt-2">
+          <Button variant="accent" href={href}>{cta}</Button>
+        </div>
+      )
+    }
+  </div>
+</section>

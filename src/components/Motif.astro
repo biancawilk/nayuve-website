@@ -1,0 +1,56 @@
+---
+/**
+ * Decorative shapes taken from the Nayuve logo. All are single-line drawings with rounded ends,
+ * coloured with the current text colour (set it with a `text-*` class).
+ *
+ *   spiral  — the square spiral at the foot of the Y
+ *   rays    — the three short lines above the E
+ *   dashes  — the three horizontal lines beside the N
+ *   drips   — the three lines hanging under the U
+ *   zigzag  — a row of V's (the V and the top of the Y); also reads as mountains
+ *   band    — small square spirals repeated in a row, like a woven band (fills its width)
+ */
+export type MotifName = 'spiral' | 'rays' | 'dashes' | 'drips' | 'zigzag' | 'band';
+
+interface Props {
+  name: MotifName;
+  class?: string;
+}
+const { name, class: className = '' } = Astro.props;
+
+const shapes: Record<Exclude<MotifName, 'band'>, { viewBox: string; d: string; width: number }> = {
+  spiral: { viewBox: '0 0 70 70', d: 'M6 6 V64 H64 V20 H24 V46 H46 V34', width: 7 },
+  rays: { viewBox: '0 0 48 40', d: 'M8 34 V16 M24 30 V4 M40 34 V16', width: 5 },
+  dashes: { viewBox: '0 0 24 22', d: 'M3 3 H21 M3 11 H21 M3 19 H21', width: 3.5 },
+  drips: { viewBox: '0 0 40 32', d: 'M8 3 V22 M20 3 V29 M32 3 V22', width: 5 },
+  zigzag: { viewBox: '0 0 200 40', d: 'M4 36 L36 4 L68 36 L100 4 L132 36 L164 4 L196 36', width: 5 },
+};
+
+// The band is a CSS mask repeated horizontally, so it can stretch to any width and take any colour.
+const bandSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'><path d='M4 2 V18 H20 V6 H10 V13 H15' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
+const bandMask = `url("data:image/svg+xml,${encodeURIComponent(bandSvg)}")`;
+const shape = name === 'band' ? undefined : shapes[name];
+---
+
+{
+  name === 'band' ? (
+    <div
+      aria-hidden="true"
+      class={className}
+      style={`background-color: currentColor; mask-image: ${bandMask}; mask-repeat: repeat-x; mask-size: auto 100%; -webkit-mask-image: ${bandMask}; -webkit-mask-repeat: repeat-x; -webkit-mask-size: auto 100%;`}
+    />
+  ) : (
+    <svg
+      aria-hidden="true"
+      viewBox={shape!.viewBox}
+      class={className}
+      fill="none"
+      stroke="currentColor"
+      stroke-width={shape!.width}
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d={shape!.d} />
+    </svg>
+  )
+}

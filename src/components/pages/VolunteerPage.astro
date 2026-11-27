@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Card from '../Card.astro';
+import CtaBand from '../CtaBand.astro';
+import Button from '../Button.astro';
+import PhotoTile from '../PhotoTile.astro';
+import Icon from '../Icon.astro';
+import Motif from '../Motif.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const v = useTranslations(lang).volunteer;
+const contactHref = `${localizedPath(routes.contact, lang)}?motivo=volunteer`;
+
+const activityIcons = ['book', 'compass', 'star', 'calendar', 'chat', 'heart'] as const;
+const whyCards = [
+  { tint: 'royal', motif: 'spiral' },
+  { tint: 'sky', motif: 'rays' },
+  { tint: 'sun', motif: 'drips' },
+] as const;
+---
+
+<Layout lang={lang} slug={routes.volunteer} title={v.hero.title} description={v.hero.body} flatMenu>
+  <PageHero kicker={v.kicker} title={v.hero.title} body={v.hero.body} photo={v.hero.photo}>
+    <p class="max-w-xl text-base leading-relaxed text-cream/80">{v.hero.explain}</p>
+    <div class="flex max-w-xl items-start gap-3 rounded-panel bg-cream/10 px-5 py-4 text-sm leading-relaxed text-cream ring-1 ring-cream/20">
+      <Icon name="calendar" class="h-5 w-5 shrink-0 text-marigold" />
+      <span><strong class="font-bold">{v.hero.commitmentLabel}:</strong> {v.hero.commitment}</span>
+    </div>
+    <Button slot="actions" variant="accent" href={contactHref}>{v.hero.cta}</Button>
+  </PageHero>
+
+  <!-- Why volunteer -->
+  <section class="mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-8 pb-20 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading title={v.why.title} />
+      <p class="text-lg leading-relaxed text-body">{v.why.body}</p>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-3">
+      {
+        v.why.items.map((item, i) => (
+          <Card tint={whyCards[i].tint} title={item.title} motif={whyCards[i].motif}>
+            {item.body}
+          </Card>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Activities, on a light blue band -->
+  <section class="relative overflow-hidden bg-sky-tint pb-20">
+    <Motif name="band" class="h-4 w-full text-royal/15" />
+    <Motif name="zigzag" class="pointer-events-none absolute top-14 right-6 hidden h-12 w-60 text-sky-tint-dark sm:block" />
+    <div class="relative mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-16 sm:px-6">
+      <SectionHeading title={v.activities.title} />
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          v.activities.items.map((item, i) => (
+            <li class="flex items-center gap-4 rounded-card bg-white p-5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-tint text-royal">
+                <Icon name={activityIcons[i]} class="h-5 w-5" />
+              </span>
+              <span class="text-base font-semibold leading-snug text-ink">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Moments -->
+  <section class="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-20 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading kicker={v.moments.kicker} title={v.moments.title} />
+      <p class="text-lg leading-relaxed text-body">{v.moments.body}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4 lg:grid-cols-3">
+      {v.moments.photos.map((photo) => <PhotoTile src={photo.src} caption={photo.caption} class="h-44 rounded-card sm:h-56" />)}
+    </div>
+  </section>
+
+  <CtaBand title={v.formCta.title} cta={v.formCta.cta} href={contactHref}>{v.formCta.body}</CtaBand>
+</Layout>

@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap');
+@import "tailwindcss";
+
+/*
+  Tokens translated from "Nayuve Brand Basics v2" (design/nayuve-brand-basics-v2.dc.html).
+  Tailwind v4 generates utilities directly from these (bg-royal, text-sun, font-heading, rounded-card, ...).
+*/
+@theme {
+  --color-royal: #0852AA;
+  --color-royal-dark: #06428A;
+  --color-sun: #D08303;
+  --color-cream: #FFFCF6;
+  --color-ink: #1E1A16;
+  --color-body: #4A4238;
+  --color-muted: #8A7F70;
+
+  --color-sky-tint: #E3EEFB;
+  --color-sky-tint-dark: #CFE1F7;
+  --color-sky: #4A8FDB;
+  --color-sun-tint: #FBEBCB;
+  --color-sun-tint-dark: #F7DFB0;
+  --color-marigold: #F2A81E;
+  --color-mint-tint: #DCEBE1;
+  --color-mint-text: #34503C;
+  --color-mint-text-2: #3F6B4F;
+  --color-sun-text: #8A5602;
+
+  --color-border-soft: #EFE7D8;
+  --color-input-border: #E4DCCC;
+  --color-disabled-bg: #EFE7D8;
+  --color-disabled-text: #8F8474;
+
+  --font-heading: "Baloo 2", ui-rounded, "Segoe UI", sans-serif;
+  --font-sans: "Nunito Sans", Helvetica, Arial, sans-serif;
+
+  --radius-hero: 40px;
+  --radius-card: 28px;
+  --radius-panel: 24px;
+  --radius-photo: 20px;
+  --radius-pill: 999px;
+}
+
+/*
+  These base defaults must live in Tailwind's @layer system — an unlayered rule always
+  beats a layered one (Tailwind's utilities included), so e.g. an unlayered "a { color }"
+  would silently override every text-cream/text-royal/etc. link color utility in the app.
+*/
+@layer base {
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  a {
+    color: var(--color-royal);
+  }
+  a:hover {
+    color: var(--color-sun);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  /* Placeholder photo block, matching the brand sheet's own "photo — label" mockup pattern. */
+  .photo-placeholder {
+    background-repeat: repeat;
+    background-image: repeating-linear-gradient(135deg, currentColor 0 8px, transparent 8px 18px);
+  }
+
+  /*
+    Subtle unifying color-grade for real photography — the site's photos come from many
+    different phones/lighting conditions; this ties them together instead of letting each
+    one carry its own color cast.
+  */
+  .photo-grade::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-royal);
+    opacity: 0.1;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+}
+
+/* Gentle floating for the decorative shapes; off for people who prefer reduced motion */
+@keyframes hero-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float { animation: hero-float 6s ease-in-out infinite; }
+  .hero-float-slow { animation: hero-float 8s ease-in-out -2s infinite; }
+}

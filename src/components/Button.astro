@@ -1,0 +1,30 @@
+---
+interface Props {
+  variant?: 'primary' | 'accent' | 'outline' | 'soft' | 'disabled';
+  href?: string;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+const { variant = 'primary', href, type = 'button', class: className = '' } = Astro.props;
+
+const variants: Record<string, string> = {
+  primary: 'bg-royal text-cream hover:bg-royal-dark',
+  accent: 'bg-marigold text-ink hover:bg-sun',
+  outline: 'bg-cream text-royal border-2 border-royal hover:bg-sky-tint',
+  soft: 'bg-sky-tint text-royal hover:bg-sky-tint-dark',
+  disabled: 'bg-disabled-bg text-disabled-text cursor-not-allowed',
+};
+
+const base = 'inline-flex items-center justify-center gap-2 rounded-pill px-7 py-3.5 text-base font-bold transition-colors';
+const classes = `${base} ${variants[variant]} ${className}`;
+const Tag = href && variant !== 'disabled' ? 'a' : 'button';
+---
+
+<Tag
+  class={classes}
+  href={Tag === 'a' ? href : undefined}
+  type={Tag === 'button' ? type : undefined}
+  disabled={variant === 'disabled' ? true : undefined}
+>
+  <slot />
+</Tag>

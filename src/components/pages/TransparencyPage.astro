@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import SectionHeading from '../SectionHeading.astro';
+import CtaBand from '../CtaBand.astro';
+import Icon from '../Icon.astro';
+import Motif from '../Motif.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = useTranslations(lang).transparency;
+const contactHref = `${localizedPath(routes.contact, lang)}?motivo=other`;
+
+const commitmentMotifs = ['spiral', 'rays', 'dashes', 'drips'] as const;
+const protectionIcons = ['check-circle', 'shield', 'chat', 'shield'] as const;
+const trackingIcons = ['calendar', 'users', 'chat', 'check-circle'] as const;
+---
+
+<Layout lang={lang} slug={routes.transparency} title={p.hero.title} description={p.hero.body} flatMenu>
+  <PageHero kicker={p.kicker} title={p.hero.title} body={p.hero.body} photo={p.hero.photo} />
+
+  <!-- Commitments -->
+  <section class="mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-8 pb-20 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading title={p.commitments.title} />
+      <p class="text-lg leading-relaxed text-body">{p.commitments.body}</p>
+    </div>
+    <!-- The three short commitments in a row; the one with a checklist full width below -->
+    <div class="grid gap-5 lg:grid-cols-3">
+      {
+        [...p.commitments.items]
+          .map((item, i) => ({ item, i }))
+          .sort((a, b) => Number('checklist' in a.item) - Number('checklist' in b.item))
+          .map(({ item, i }) => (
+          <div
+            class:list={[
+              'flex flex-col gap-3 rounded-card border border-border-soft bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-md',
+              'checklist' in item && 'lg:col-span-3',
+            ]}
+          >
+            <Motif name={commitmentMotifs[i]} class="h-8 w-8 text-marigold" />
+            <h3 class="font-heading text-xl font-bold text-ink">{item.title}</h3>
+            <p class="text-sm leading-relaxed text-body">{item.body}</p>
+            {'checklist' in item && item.checklist && (
+              <ul class="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {item.checklist.map((entry, j) => (
+                  <li class="flex gap-3 rounded-2xl bg-sky-tint px-4 py-3 text-sm leading-relaxed text-body">
+                    <Icon name={protectionIcons[j]} class="h-5 w-5 shrink-0 text-royal" />
+                    {entry}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- How we follow up, on a light blue band -->
+  <section class="relative overflow-hidden bg-sky-tint pb-20">
+    <Motif name="band" class="h-4 w-full text-royal/15" />
+    <Motif name="spiral" class="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 text-sky-tint-dark" />
+    <div class="relative mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-16 sm:px-6">
+      <SectionHeading title={p.tracking.title} />
+      <ul class="grid gap-4 sm:grid-cols-2">
+        {
+          p.tracking.items.map((item, i) => (
+            <li class="flex items-center gap-4 rounded-card bg-white p-5">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sky-tint text-royal">
+                <Icon name={trackingIcons[i]} class="h-5 w-5" />
+              </span>
+              <span class="text-base font-semibold leading-snug text-ink">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Documents -->
+  <section class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-20 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading title={p.documents.title} />
+      <p class="text-lg leading-relaxed text-body">{p.documents.body}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      {
+        p.documents.available.map((doc) => (
+          <a
+            href={doc.href}
+            class="flex items-center gap-2 rounded-pill bg-royal px-5 py-3 text-sm font-bold text-cream transition-colors hover:bg-royal-dark"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+              <path d="M12 4v11 M7 10l5 5 5-5 M5 20h14" />
+            </svg>
+            {doc.title}
+          </a>
+        ))
+      }
+      {
+        p.documents.upcoming.map((title) => (
+          <span class="rounded-pill bg-border-soft px-5 py-3 text-sm font-bold text-disabled-text">
+            {title} · {p.documents.upcomingLabel}
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand title={p.questions.title}>
+    {p.questions.bodyBefore}<a href={contactHref} class="font-bold text-marigold underline hover:text-cream">{p.questions.linkText}</a>{p.questions.bodyAfter}
+  </CtaBand>
+</Layout>

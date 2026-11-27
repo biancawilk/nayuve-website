@@ -1,0 +1,17 @@
+---
+interface Props {
+  tone?: 'sky' | 'sun' | 'mint';
+  class?: string;
+}
+const { tone = 'sky', class: className = '' } = Astro.props;
+
+const tones: Record<string, string> = {
+  sky: 'bg-sky-tint text-royal',
+  sun: 'bg-sun-tint text-sun-text',
+  mint: 'bg-mint-tint text-mint-text',
+};
+---
+
+<span class={`inline-flex rounded-pill px-4 py-2 text-sm font-bold ${tones[tone]} ${className}`}>
+  <slot />
+</span>

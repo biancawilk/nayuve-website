@@ -1,0 +1,111 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import DonationBox from '../DonationBox.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Card from '../Card.astro';
+import CtaBand from '../CtaBand.astro';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import Motif from '../Motif.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const d = t.donate;
+const contactHref = `${localizedPath(routes.contact, lang)}?motivo=donate`;
+const transparencyCard = t.home.joinUs.cards[2];
+
+const inActionIcons = ['book', 'apple', 'shield', 'compass', 'users'] as const;
+const wayIcons = ['heart', 'book', 'apple'] as const;
+---
+
+<Layout lang={lang} slug={routes.donate} title={d.hero.title} description={d.hero.body} flatMenu>
+  <PageHero kicker={d.kicker} title={d.hero.title} body={d.hero.body} photo={d.hero.photo} overlap>
+    <Button slot="actions" variant="accent" href="#dona-ahora">{d.hero.cta}</Button>
+  </PageHero>
+
+  <DonationBox lang={lang} />
+
+  <!-- Why donate + transparency -->
+  <section class="mx-auto grid max-w-5xl gap-5 px-4 pb-20 sm:grid-cols-2 sm:px-6">
+    <Card tint="sky" title={d.why.title} motif="spiral">{d.why.body}</Card>
+    <Card
+      tint="sun"
+      title={d.transparency.title}
+      motif="rays"
+      cta={transparencyCard.cta}
+      href={localizedPath(routes.transparency, lang)}
+    >
+      {d.transparency.body}
+    </Card>
+  </section>
+
+  <!-- Ways to give, on a light blue band -->
+  <section class="relative overflow-hidden bg-sky-tint pb-20">
+    <Motif name="band" class="h-4 w-full text-royal/15" />
+    <Motif name="spiral" class="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 text-sky-tint-dark" />
+    <div class="relative mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-16 sm:px-6">
+      <div class="flex max-w-2xl flex-col gap-4">
+        <SectionHeading title={d.ways.title} />
+        <p class="text-lg leading-relaxed text-body">{d.ways.body}</p>
+      </div>
+      <ul class="grid gap-5 sm:grid-cols-3">
+        {
+          d.ways.items.map((item, i) => (
+            <li class="flex flex-col gap-3 rounded-card bg-white p-6 transition-transform duration-200 hover:-translate-y-1">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-marigold text-royal-dark">
+                <Icon name={wayIcons[i]} class="h-6 w-6" />
+              </span>
+              <h3 class="font-heading text-xl font-bold text-ink">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-body">{item.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun">
+          <Motif name="dashes" class="h-3 w-3.5 shrink-0" />
+          {d.inAction.title}
+        </div>
+        <ul class="flex flex-wrap gap-2">
+          {
+            d.inAction.items.map((item, i) => (
+              <li class="flex items-center gap-2 rounded-pill bg-white px-4 py-2 text-sm font-semibold text-body">
+                <Icon name={inActionIcons[i]} class="h-4 w-4 shrink-0 text-royal" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works: three numbered steps -->
+  <section class="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-20 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading title={d.howItWorks.title} />
+      <p class="text-lg leading-relaxed text-body">{d.howItWorks.body}</p>
+    </div>
+    <ol class="grid gap-8 sm:grid-cols-3 sm:gap-6">
+      {
+        d.howItWorks.steps.map((step, i) => (
+          <li class="flex flex-col gap-3">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-royal font-heading text-2xl font-extrabold text-marigold">
+              {i + 1}
+            </span>
+            <h3 class="font-heading text-xl font-bold text-ink">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-body">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <Button variant="primary" href={contactHref} class="self-start">{d.howItWorks.cta}</Button>
+  </section>
+
+  <CtaBand title={d.note.title} cta={d.note.cta} href="#dona-ahora">{d.note.body}</CtaBand>
+</Layout>

@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap');
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Nunito Sans', Helvetica, Arial, sans-serif;
+  color: #1E1A16;
+  font-size: 10.5pt;
+  line-height: 1.55;
+}
+
+.cover {
+  padding: 64px 56px 40px;
+  background: #0852AA;
+  color: #FFFCF6;
+  border-radius: 0 0 40px 40px;
+  margin-bottom: 28px;
+}
+.cover .eyebrow {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F2A81E;
+  margin-bottom: 10px;
+}
+.cover h1 {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 26pt;
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+.cover .meta {
+  font-size: 9.5pt;
+  color: rgba(255,252,246,0.85);
+  line-height: 1.6;
+}
+
+.content { padding: 0 56px 40px; }
+
+.intro {
+  background: #E3EEFB;
+  border-radius: 20px;
+  padding: 18px 22px;
+  font-size: 10.5pt;
+  color: #06428A;
+  margin-bottom: 26px;
+}
+
+h2.section {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 14pt;
+  color: #0852AA;
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #E3EEFB;
+}
+h2.section .num {
+  display: inline-block;
+  color: #D08303;
+  margin-right: 8px;
+}
+
+h3.chapter {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 11.5pt;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #06428A;
+  background: #E3EEFB;
+  padding: 10px 16px;
+  border-radius: 12px;
+  margin: 30px 0 4px;
+  page-break-after: avoid;
+}
+
+h3.subheading {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 700;
+  font-size: 10.5pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #D08303;
+  margin: 20px 0 2px;
+  page-break-after: avoid;
+}
+
+h4.article {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 700;
+  font-size: 10.5pt;
+  color: #1E1A16;
+  margin: 14px 0 4px;
+  page-break-after: avoid;
+}
+h4.article .label {
+  color: #0852AA;
+  font-weight: 700;
+}
+
+p { margin: 0 0 10px; color: #4A4238; }
+p.tight { margin-bottom: 4px; }
+
+ol, ul {
+  margin: 0 0 10px;
+  padding-left: 22px;
+  color: #4A4238;
+}
+li { margin-bottom: 4px; }
+
+.note {
+  background: #DCEBE1;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: #34503C;
+  font-size: 10pt;
+  margin: 8px 0 14px;
+}
+.note strong { color: #1E1A16; }
+
+.signatures {
+  display: flex;
+  gap: 60px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid #EFE7D8;
+}
+.signature-block .name {
+  font-weight: 700;
+  color: #1E1A16;
+}
+.signature-block .role {
+  font-size: 9pt;
+  color: #8A7F70;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.signature-block .id {
+  font-size: 9.5pt;
+  color: #4A4238;
+  margin-top: 2px;
+}

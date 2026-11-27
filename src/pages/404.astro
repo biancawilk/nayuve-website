@@ -1,0 +1,37 @@
+---
+// Shown for any address that doesn't exist. One page for both languages, since a broken link can come from either.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import { routes, localizedPath } from '../i18n/utils';
+---
+
+<Layout
+  lang="es"
+  slug={routes.home}
+  title="Página no encontrada"
+  description="Esta página no existe o cambió de dirección."
+  flatMenu
+>
+  <PageHero
+    kicker="Error 404"
+    title="No encontramos esta página"
+    body="Puede que el enlace haya cambiado o que la dirección tenga un error. Te ayudamos a volver."
+    photo={{ src: '/images/jenga.jpg', alt: 'Niñas y niños jugando jenga' }}
+  >
+    <p class="text-sm text-cream/70" lang="en">Page not found. The link may have changed or the address may be mistyped.</p>
+    <Fragment slot="actions">
+      <Button variant="accent" href={localizedPath(routes.home, 'es')}>Ir al inicio</Button>
+      <Button variant="outline" href={localizedPath(routes.home, 'en')} class="border-cream! bg-transparent! text-cream! hover:bg-cream/10!">
+        Go to the English site
+      </Button>
+    </Fragment>
+  </PageHero>
+
+  <section class="mx-auto flex max-w-5xl flex-wrap gap-3 px-4 pt-6 pb-20 sm:px-6">
+    <Button variant="soft" href={localizedPath(routes.donate, 'es')}>Dona</Button>
+    <Button variant="soft" href={localizedPath(routes.volunteer, 'es')}>Voluntariado</Button>
+    <Button variant="soft" href={localizedPath(routes.transparency, 'es')}>Transparencia</Button>
+    <Button variant="soft" href={localizedPath(routes.contact, 'es')}>Contacto</Button>
+  </section>
+</Layout>

@@ -1,0 +1,70 @@
+---
+/**
+ * Blue hero for the subpages, matching the homepage: it sits under the flat menu
+ * (use <Layout flatMenu>), has the logo patterns around a tilted photo and ends in the wavy edge.
+ *
+ * Slots: default → extra content under the paragraph · "actions" → buttons.
+ * `overlap` leaves extra room at the bottom for a card that overlaps the wave (e.g. the donation box).
+ */
+import Motif from './Motif.astro';
+
+interface Props {
+  kicker?: string;
+  title: string;
+  body?: string;
+  photo?: { src: string; alt: string };
+  overlap?: boolean;
+}
+const { kicker, title, body, photo, overlap = false } = Astro.props;
+---
+
+<!-- It slides up under the sticky header (-mt-26 / pt-26 = header height) so the blue fills the top of the page. -->
+<section class="-mt-26 overflow-x-clip bg-royal pt-26">
+  <div
+    class:list={[
+      'mx-auto grid max-w-5xl items-center gap-10 px-4 pt-4 sm:px-6 lg:gap-14 lg:pt-6',
+      photo && 'lg:grid-cols-2',
+      overlap ? 'pb-24 lg:pb-28' : 'pb-14 lg:pb-16',
+    ]}
+  >
+    <div class="flex flex-col gap-5">
+      {
+        kicker && (
+          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-marigold">
+            <Motif name="dashes" class="h-3 w-3.5 shrink-0" />
+            {kicker}
+          </div>
+        )
+      }
+      <h1 class="font-heading text-4xl font-extrabold leading-[1.15] text-cream sm:text-5xl">{title}</h1>
+      {body && <p class="max-w-xl text-base leading-relaxed text-cream/90 sm:text-lg">{body}</p>}
+      <slot />
+      {Astro.slots.has('actions') && <div class="flex flex-wrap gap-3 pt-1"><slot name="actions" /></div>}
+    </div>
+
+    {
+      photo && (
+        <div class="relative mx-auto w-[85%] max-w-sm sm:w-full sm:max-w-md lg:max-w-none">
+          <Motif
+            name="spiral"
+            class="hero-float absolute -bottom-6 -left-5 h-14 w-14 text-marigold sm:-left-12 sm:h-20 sm:w-20 lg:bottom-10 lg:-left-14"
+          />
+          <Motif
+            name="rays"
+            class="hero-float-slow absolute -top-9 -right-5 h-9 w-11 rotate-[18deg] text-cream sm:-top-11 sm:h-11 sm:w-13"
+          />
+          <div class="photo-grade relative z-10 aspect-[3/2] rotate-2 overflow-hidden rounded-hero shadow-xl shadow-ink/15 sm:aspect-[5/4]">
+            <img src={photo.src} alt={photo.alt} class="h-full w-full object-cover" fetchpriority="high" />
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<!-- Wavy edge from blue into cream -->
+<div aria-hidden="true" class="bg-royal">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="block h-8 w-full sm:h-12">
+    <path d="M0 30 C180 0 360 0 540 30 S900 60 1080 30 S1260 0 1440 30 V60 H0 Z" fill="var(--color-cream)"></path>
+  </svg>
+</div>

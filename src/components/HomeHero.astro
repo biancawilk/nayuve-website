@@ -1,0 +1,74 @@
+---
+import Button from './Button.astro';
+import DonationBox from './DonationBox.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const h = useTranslations(lang).home;
+---
+
+<!-- It slides up under the sticky header (-mt-26 / pt-26 = header height) so the colour fills the top of the page. -->
+<section class="-mt-26 overflow-x-clip bg-royal pt-26">
+  <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 pt-4 pb-24 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:pt-6 lg:pb-28">
+    <div class="flex flex-col gap-5">
+      <h1 class="font-heading text-4xl font-extrabold leading-[1.15] text-cream sm:text-6xl">
+        {h.hero.titleBefore}<span class="relative inline-block whitespace-nowrap text-marigold"
+          >{h.hero.titleEmphasis}<span aria-hidden="true" class="absolute top-full left-0 right-[22px] mt-1 h-[5px] rounded-full bg-marigold"></span><svg
+            aria-hidden="true"
+            viewBox="0 0 30 30"
+            class="absolute top-full right-0 mt-1 h-[30px] w-[30px] translate-x-[8px]"
+            fill="none"
+            stroke="var(--color-marigold)"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"><path d="M0 2.5 H25.5 V25.5 H8 V12 H17.5 V18"></path></svg
+          ></span>
+      </h1>
+      <p class="max-w-lg pt-3 text-base leading-relaxed text-cream sm:text-lg">{h.hero.body}</p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <Button variant="accent" href="#dona-ahora">{h.hero.ctaDonate}</Button>
+        <Button variant="outline" href={localizedPath(routes.volunteer, lang)} class="border-cream! bg-transparent! text-cream! hover:bg-cream/10!">
+          {h.hero.ctaVolunteer}
+        </Button>
+      </div>
+    </div>
+
+    <div class="relative mx-auto w-[85%] max-w-sm sm:w-full sm:max-w-md lg:max-w-none">
+      <!-- Logo-style square spiral peeking out from behind the photo -->
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 70 70"
+        class="hero-float absolute -bottom-6 -left-5 h-14 w-14 sm:-bottom-6 sm:-left-12 sm:h-20 sm:w-20 lg:bottom-10 lg:-left-14"
+        fill="none"
+        stroke="var(--color-marigold)"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-linejoin="round"><path d="M6 6 V64 H64 V20 H24 V46 H46 V34"></path></svg>
+      <!-- Three rays, like the ticks above the E of the logo -->
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 48 40"
+        class="hero-float-slow absolute -top-9 -right-5 h-9 w-11 rotate-[18deg] sm:-top-11 sm:h-11 sm:w-13"
+        fill="none"
+        stroke="var(--color-cream)"
+        stroke-width="5"
+        stroke-linecap="round"><path d="M8 34 V16 M24 30 V4 M40 34 V16"></path></svg>
+
+      <div class="photo-grade relative z-10 aspect-[3/2] rotate-2 overflow-hidden rounded-hero shadow-xl shadow-ink/15 sm:aspect-[5/4]">
+        <img src={h.hero.photo.src} alt={h.hero.photo.alt} class="h-full w-full object-cover" fetchpriority="high" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wavy edge from the hero colour into cream -->
+<div aria-hidden="true" class="bg-royal">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="block h-8 w-full sm:h-12">
+    <path d="M0 30 C180 0 360 0 540 30 S900 60 1080 30 S1260 0 1440 30 V60 H0 Z" fill="var(--color-cream)"></path>
+  </svg>
+</div>
+
+<DonationBox lang={lang} />

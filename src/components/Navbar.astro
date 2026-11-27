@@ -1,0 +1,227 @@
+---
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+
+const home = localizedPath(routes.home, lang);
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+const otherLangHref = localizedPath(slug, otherLang);
+
+// "Quiénes somos" and "Programas" are sections of the homepage, so they link to anchors there.
+const aboutHref = `${home}#quienes-somos`;
+const programsHref = `${home}#programas`;
+
+const involvedItems = [
+  { label: t.nav.volunteer, slug: routes.volunteer },
+  { label: t.nav.donate, slug: routes.donate },
+];
+const involvedActive = involvedItems.some((item) => item.slug === slug);
+
+const pageLinks = [
+  { label: t.labels.transparency, slug: routes.transparency },
+  { label: t.labels.contact, slug: routes.contact },
+];
+
+const linkClass = (active: boolean) =>
+  `text-sm font-semibold transition-colors hover:text-cream ${active ? 'text-cream' : 'text-cream/80'}`;
+---
+
+<div
+  id="main-nav"
+  class="mx-auto flex max-w-5xl items-center justify-between gap-6 rounded-pill bg-royal px-4 py-3 pl-7 transition-shadow duration-200 sm:px-6"
+>
+  <a href={home} class="shrink-0" aria-label="Nayuve">
+    <Logo tone="light" class="h-8 w-auto sm:h-9" />
+  </a>
+
+  <!-- Desktop menu -->
+  <nav class="hidden items-center gap-6 lg:flex">
+    <a href={aboutHref} class={linkClass(false)}>{t.nav.about}</a>
+    <a href={programsHref} class={linkClass(false)}>{t.nav.programs}</a>
+
+    <div class="group relative">
+      <button
+        type="button"
+        class={`flex items-center gap-1 ${linkClass(involvedActive)}`}
+        aria-haspopup="true"
+        aria-expanded="false"
+        data-dropdown-toggle
+      >
+        {t.nav.getInvolved}
+        <Icon name="chevron-down" class="h-4 w-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
+      </button>
+      <!-- pt-3 bridges the gap so the menu doesn't close while the pointer moves down -->
+      <div
+        class="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+      >
+        <ul class="w-52 rounded-2xl bg-cream p-2 shadow-lg">
+          {
+            involvedItems.map((item) => (
+              <li>
+                <a
+                  href={localizedPath(item.slug, lang)}
+                  aria-current={slug === item.slug ? 'page' : undefined}
+                  class="block rounded-xl px-4 py-2.5 text-sm font-semibold text-body hover:bg-sky-tint hover:text-royal aria-[current=page]:text-royal"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    {
+      pageLinks.map((item) => (
+        <a
+          href={localizedPath(item.slug, lang)}
+          aria-current={slug === item.slug ? 'page' : undefined}
+          class={linkClass(slug === item.slug)}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="flex items-center gap-3">
+    <a
+      href={otherLangHref}
+      hreflang={otherLang}
+      class="hidden rounded-pill px-2 py-1 text-xs font-bold uppercase tracking-wider text-cream/70 hover:text-cream lg:inline-block"
+    >
+      {otherLang}
+    </a>
+    <Button variant="accent" href={localizedPath(routes.donate, lang)} class="px-5 py-2.5 text-sm">
+      {t.nav.donateCta}
+    </Button>
+    <button
+      type="button"
+      id="menu-toggle"
+      class="flex h-10 w-10 items-center justify-center rounded-full text-cream hover:bg-royal-dark lg:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label={t.nav.openMenu}
+      data-label-open={t.nav.openMenu}
+      data-label-close={t.nav.closeMenu}
+    >
+      <span data-icon-open><Icon name="menu" class="h-6 w-6" /></span>
+      <span data-icon-close class="hidden"><Icon name="close" class="h-6 w-6" /></span>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile menu panel -->
+<nav
+  id="mobile-menu"
+  class="absolute inset-x-4 top-[calc(100%-0.5rem)] mx-auto hidden max-h-[calc(100dvh-7rem)] max-w-5xl overflow-y-auto rounded-3xl bg-royal p-6 shadow-xl ring-1 ring-cream/20 lg:hidden"
+>
+  <ul class="flex flex-col gap-1">
+    <li><a href={aboutHref} class="block rounded-xl px-3 py-3 text-lg font-semibold text-cream hover:bg-royal-dark">{t.nav.about}</a></li>
+    <li><a href={programsHref} class="block rounded-xl px-3 py-3 text-lg font-semibold text-cream hover:bg-royal-dark">{t.nav.programs}</a></li>
+    <li class="px-3 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-marigold">{t.nav.getInvolved}</li>
+    {
+      involvedItems.map((item) => (
+        <li>
+          <a
+            href={localizedPath(item.slug, lang)}
+            aria-current={slug === item.slug ? 'page' : undefined}
+            class="block rounded-xl px-3 py-3 pl-6 text-lg font-semibold text-cream/90 hover:bg-royal-dark aria-[current=page]:bg-royal-dark"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+    {
+      pageLinks.map((item) => (
+        <li>
+          <a
+            href={localizedPath(item.slug, lang)}
+            aria-current={slug === item.slug ? 'page' : undefined}
+            class="block rounded-xl px-3 py-3 text-lg font-semibold text-cream hover:bg-royal-dark aria-[current=page]:bg-royal-dark"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-4 flex items-center justify-between border-t border-cream/20 px-3 pt-4">
+    <span class="text-sm text-cream/70">{t.nav.language}</span>
+    <a
+      href={otherLangHref}
+      hreflang={otherLang}
+      class="rounded-pill border border-cream/40 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-cream hover:bg-royal-dark"
+    >
+      {otherLang}
+    </a>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  const onScroll = () => {
+    nav?.classList.toggle('shadow-lg', window.scrollY > 8);
+    document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 8);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const toggle = document.getElementById('menu-toggle');
+  const panel = document.getElementById('mobile-menu');
+  const setOpen = (open: boolean) => {
+    if (!toggle || !panel) return;
+    panel.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
+    toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+  };
+  toggle?.addEventListener('click', () => setOpen(panel?.classList.contains('hidden') ?? false));
+  // Close after choosing a link (needed for the same-page anchor links)
+  panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+
+  // Desktop "Súmate" dropdown: keep aria-expanded in sync with hover/focus visibility
+  document.querySelectorAll<HTMLElement>('[data-dropdown-toggle]').forEach((btn) => {
+    const group = btn.parentElement;
+    const sync = () => btn.setAttribute('aria-expanded', String(group?.matches(':hover, :focus-within') ?? false));
+    group?.addEventListener('mouseenter', sync);
+    group?.addEventListener('mouseleave', sync);
+    group?.addEventListener('focusin', sync);
+    group?.addEventListener('focusout', () => setTimeout(sync));
+  });
+</script>
+
+<style is:global>
+  /* Flat menu (homepage, over the blue hero): no bar at the top, the normal solid bar once you scroll.
+     The flag is set by Layout's `flatMenu` prop; `data-scrolled` by the script above. */
+  [data-menu='flat'] #main-nav { transition: background-color 200ms, box-shadow 200ms; }
+  [data-menu='flat'] #main-nav > nav a,
+  [data-menu='flat'] #main-nav > nav button { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; }
+  [data-menu='flat']:not([data-scrolled]) #main-nav { background: transparent; box-shadow: none; }
+  [data-menu='flat']:not([data-scrolled]) #main-nav > nav > a,
+  [data-menu='flat']:not([data-scrolled]) #main-nav > nav > div > button { color: var(--color-cream); }
+  [data-menu='flat']:not([data-scrolled]) #main-nav > nav > a:hover,
+  [data-menu='flat']:not([data-scrolled]) #main-nav > nav > div > button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+</style>

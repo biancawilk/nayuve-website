@@ -1,0 +1,24 @@
+---
+import Motif from './Motif.astro';
+
+interface Props {
+  kicker?: string;
+  title: string;
+  tone?: 'default' | 'inverted';
+}
+const { kicker, title, tone = 'default' } = Astro.props;
+const kickerColor = tone === 'inverted' ? 'text-marigold' : 'text-sun';
+const titleColor = tone === 'inverted' ? 'text-cream' : 'text-ink';
+---
+
+<div class="flex flex-col gap-1.5">
+  {
+    kicker && (
+      <div class={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${kickerColor}`}>
+        <Motif name="dashes" class="h-3 w-3.5 shrink-0" />
+        {kicker}
+      </div>
+    )
+  }
+  <h2 class={`font-heading text-3xl font-bold leading-tight ${titleColor}`}>{title}</h2>
+</div>

@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HomeHero from '../../components/HomeHero.astro';
+import HomeSections from '../../components/HomeSections.astro';
+import { routes, useTranslations } from '../../i18n/utils';
+
+const lang = 'en' as const;
+const h = useTranslations(lang).home;
+---
+
+<Layout lang={lang} slug={routes.home} title={h.hero.title} description={h.hero.body} flatMenu>
+  <HomeHero lang={lang} />
+  <HomeSections lang={lang} />
+</Layout>

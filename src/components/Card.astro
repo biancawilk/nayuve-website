@@ -1,0 +1,68 @@
+---
+import Button from './Button.astro';
+import Motif, { type MotifName } from './Motif.astro';
+
+interface Props {
+  tint?: 'sky' | 'sun' | 'royal';
+  photoLabel?: string;
+  title: string;
+  cta?: string;
+  href?: string;
+  /** Optional logo shape shown faintly in the bottom-right corner */
+  motif?: MotifName;
+}
+const { tint = 'sky', photoLabel, title, cta, href, motif } = Astro.props;
+
+const panels: Record<string, string> = {
+  sky: 'bg-sky-tint',
+  sun: 'bg-sun-tint',
+  royal: 'bg-royal',
+};
+const photoBg: Record<string, string> = {
+  sky: 'bg-sky-tint-dark text-royal',
+  sun: 'bg-sun-tint-dark text-sun-text',
+  royal: 'bg-royal-dark text-cream',
+};
+const heading: Record<string, string> = {
+  sky: 'text-ink',
+  sun: 'text-ink',
+  royal: 'text-cream',
+};
+const body: Record<string, string> = {
+  sky: 'text-body',
+  sun: 'text-body',
+  royal: 'text-cream/85',
+};
+const motifColor: Record<string, string> = {
+  sky: 'text-royal/20',
+  sun: 'text-sun/40',
+  royal: 'text-cream/30',
+};
+const buttonVariant: Record<string, 'primary' | 'accent'> = {
+  sky: 'primary',
+  sun: 'accent',
+  royal: 'accent',
+};
+---
+
+<div class={`relative flex flex-col gap-4 overflow-hidden rounded-card p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${panels[tint]} ${motif && !cta ? 'pb-20' : ''}`}>
+  {motif && <Motif name={motif} class={`pointer-events-none absolute right-5 bottom-5 h-14 w-14 ${motifColor[tint]}`} />}
+  {
+    photoLabel && (
+      <div class={`photo-placeholder flex h-44 items-center justify-center rounded-photo ${photoBg[tint]}`}>
+        <span class="rounded-pill bg-cream/90 px-3 py-1.5 font-mono text-xs text-ink">{photoLabel}</span>
+      </div>
+    )
+  }
+  <div class={`font-heading text-2xl font-bold leading-tight ${heading[tint]}`}>{title}</div>
+  <div class={`text-base leading-relaxed ${body[tint]}`}>
+    <slot />
+  </div>
+  {
+    cta && href && (
+      <Button variant={buttonVariant[tint]} href={href} class="self-start">
+        {cta}
+      </Button>
+    )
+  }
+</div>

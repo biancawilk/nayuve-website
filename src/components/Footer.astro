@@ -1,0 +1,73 @@
+---
+import Logo from './Logo.astro';
+import Motif from './Motif.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Same links as the header menu (Navbar.astro)
+const home = localizedPath(routes.home, lang);
+const navItems = [
+  { label: t.nav.about, href: `${home}#quienes-somos` },
+  { label: t.nav.programs, href: `${home}#programas` },
+  { label: t.nav.volunteer, href: localizedPath(routes.volunteer, lang) },
+  { label: t.nav.donate, href: localizedPath(routes.donate, lang) },
+  { label: t.labels.transparency, href: localizedPath(routes.transparency, lang) },
+  { label: t.labels.contact, href: localizedPath(routes.contact, lang) },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-royal">
+  <Motif name="band" class="h-4 w-full text-marigold opacity-80" />
+  <div class="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-16 sm:flex-row sm:justify-between">
+    <div class="flex max-w-xs flex-col gap-4">
+      <Logo tone="light" class="h-8 w-auto self-start" />
+      <p class="text-sm leading-relaxed text-cream/80">{t.footer.description}</p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="text-xs font-bold uppercase tracking-wider text-marigold">{t.footer.quickLinks}</div>
+      {
+        navItems.map((item) => (
+          <a href={item.href} class="text-sm font-semibold text-cream/80 hover:text-cream">
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div class="text-xs font-bold uppercase tracking-wider text-marigold">{t.footer.contactTitle}</div>
+      <div class="text-sm text-cream/80">{t.footer.location}</div>
+      <a href={`mailto:${t.footer.email}`} class="text-sm font-semibold text-cream/80 hover:text-cream">
+        {t.footer.email}
+      </a>
+      <a
+        href={t.footer.instagramUrl}
+        target="_blank"
+        rel="noopener"
+        class="flex items-center gap-2 text-sm font-semibold text-cream/80 hover:text-cream"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        {t.footer.instagram}
+      </a>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-5xl flex-col gap-2 border-t border-cream/15 px-6 py-6 text-xs text-cream/60 sm:flex-row sm:justify-between">
+    <div>© {year} {t.footer.rights}</div>
+    <div class="flex items-center gap-1.5">
+      {t.footer.tagline.split('♥')[0]}<Motif name="spiral" class="h-3.5 w-3.5 text-marigold" /><span class="sr-only">♥</span>{t.footer.tagline.split('♥')[1]}
+    </div>
+  </div>
+</footer>

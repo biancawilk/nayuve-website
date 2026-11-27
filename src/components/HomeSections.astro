@@ -1,0 +1,132 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Card from './Card.astro';
+import Icon from './Icon.astro';
+import Motif from './Motif.astro';
+import { localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const h = useTranslations(lang).home;
+
+// The impact section is hidden until there are real figures to show (numbers + a testimony).
+const showImpact = false;
+const cardMotifs = ['spiral', 'rays', 'dashes'] as const;
+const strengthenIcons = ['star', 'book', 'users', 'home'] as const;
+---
+
+<!-- ¿Quiénes somos? — the four goals, each with its photo -->
+<section id="quienes-somos" class="relative mx-auto flex max-w-5xl scroll-mt-28 flex-col gap-8 px-4 pt-4 pb-20 sm:px-6">
+  <Motif name="zigzag" class="pointer-events-none absolute top-6 right-4 hidden h-12 w-60 text-sky-tint-dark sm:block lg:right-6" />
+  <div class="flex max-w-2xl flex-col gap-4">
+    <SectionHeading kicker={h.about.kicker} title={h.about.title} />
+    <p class="text-lg leading-relaxed text-body">{h.about.intro}</p>
+  </div>
+  <ul class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+    {
+      h.about.goals.map((goal) => (
+        <li class="flex flex-col gap-3">
+          <div class="photo-grade relative aspect-[4/5] overflow-hidden rounded-card">
+            <img src={goal.photo} alt={goal.alt} loading="lazy" class="h-full w-full object-cover" />
+          </div>
+          <h3 class="font-heading text-lg font-bold leading-tight text-royal-dark sm:text-xl">{goal.title}</h3>
+          <p class="text-sm leading-relaxed text-body sm:text-base">{goal.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- Programas — photo cards on a light blue band -->
+<section id="programas" class="relative scroll-mt-28 overflow-hidden bg-sky-tint pb-20">
+  <Motif name="band" class="h-4 w-full text-royal/15" />
+  <Motif name="spiral" class="pointer-events-none absolute -right-10 -bottom-10 h-64 w-64 text-sky-tint-dark" />
+  <div class="relative mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-16 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading kicker={h.programs.kicker} title={h.programs.title} />
+      <p class="text-lg leading-relaxed text-body">{h.programs.body}</p>
+    </div>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        h.programs.items.map((item) => (
+          <li class="flex flex-col overflow-hidden rounded-card bg-white transition-transform duration-200 hover:-translate-y-1">
+            <div class="photo-grade relative h-48 overflow-hidden">
+              <img src={item.photo} alt={item.alt} loading="lazy" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-col gap-1.5 p-5">
+              <h3 class="font-heading text-xl font-bold leading-tight text-ink">{item.title}</h3>
+              <p class="text-sm leading-relaxed text-body">{item.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Cómo trabajamos — one band: photo + the quote + principles as tags -->
+<section class="mx-auto grid max-w-5xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[2fr_3fr] lg:gap-14">
+  <div class="relative">
+    <div class="photo-grade relative aspect-[4/3] overflow-hidden rounded-hero lg:aspect-[4/5]">
+      <img src={h.approach.photo} alt={h.approach.alt} loading="lazy" class="h-full w-full object-cover" />
+    </div>
+    <Motif name="drips" class="absolute top-full left-10 mt-2 h-8 w-10 text-sun" />
+  </div>
+  <div class="flex flex-col gap-6">
+    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sun">
+      <Motif name="dashes" class="h-3 w-3.5 shrink-0" />
+      {h.approach.kicker}
+    </div>
+    <Motif name="rays" class="-mb-3 h-8 w-10 -rotate-12 text-marigold" />
+    <blockquote class="font-heading text-2xl font-bold leading-snug text-royal-dark sm:text-3xl">
+      “{h.approach.quote}”
+    </blockquote>
+    <ul class="flex flex-wrap gap-2">
+      {
+        h.approach.tags.map((tag) => (
+          <li class="rounded-pill bg-mint-tint px-4 py-2 text-sm font-semibold text-mint-text">{tag}</li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{
+  showImpact && (
+    <section class="bg-mint-tint py-16">
+      <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 sm:px-6">
+        <SectionHeading kicker={h.impact.kicker} title={h.impact.title} />
+        <p class="max-w-2xl text-base leading-relaxed text-mint-text">{h.impact.body}</p>
+        <div class="flex flex-col gap-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-mint-text-2">{h.impact.strengthenTitle}</div>
+          <ul class="grid gap-3 sm:grid-cols-2">
+            {h.impact.strengthen.map((item, i) => (
+              <li class="flex gap-3 text-base leading-relaxed text-mint-text">
+                <Icon name={strengthenIcons[i]} class="h-5 w-5 shrink-0 text-ink" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="max-w-2xl text-lg italic leading-relaxed text-ink">"{h.impact.quote}"</p>
+      </div>
+    </section>
+  )
+}
+
+<!-- Súmate -->
+<section class="mx-auto flex max-w-5xl flex-col gap-4 px-4 pb-20 sm:px-6">
+  <SectionHeading title={h.joinUs.title} />
+  <p class="max-w-2xl text-base leading-relaxed text-body">{h.joinUs.body}</p>
+  <div class="grid gap-5 sm:grid-cols-3">
+    {
+      h.joinUs.cards.map((card, i) => (
+        <Card tint={card.tint} title={card.title} cta={card.cta} href={localizedPath(card.href, lang)} motif={cardMotifs[i]}>
+          {card.body}
+        </Card>
+      ))
+    }
+  </div>
+</section>

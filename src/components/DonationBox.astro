@@ -1,0 +1,147 @@
+---
+import Button from './Button.astro';
+import Motif from './Motif.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const d = useTranslations(lang).home.donation;
+
+const contactHref = localizedPath(routes.contact, lang);
+const frequencies = ['once', 'monthly'] as const;
+// The middle tier is pre-selected, as on the Marie Curie page.
+const defaultIndex = 1;
+
+const formatAmount = (n: number) => `${d.currency}${new Intl.NumberFormat(d.locale).format(n)}`;
+const defaultAmount = formatAmount(d.tiers.once[defaultIndex].amount);
+const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d.messageOnce.replace('{amount}', defaultAmount))}`;
+---
+
+<!-- Donation box. It overlaps the wavy bottom edge of the hero above it (negative top margin). -->
+<section id="dona-ahora" class="relative z-10 mx-auto -mt-28 max-w-5xl scroll-mt-28 px-4 pb-16 sm:-mt-32 sm:px-6">
+  <div
+    class="flex flex-col gap-6 rounded-card bg-white p-4 shadow-xl shadow-ink/5 sm:p-8"
+    data-donation
+    data-currency={d.currency}
+    data-locale={d.locale}
+    data-cta={d.cta}
+    data-per-month={d.perMonth}
+    data-msg-once={d.messageOnce}
+    data-msg-monthly={d.messageMonthly}
+    data-msg-none={d.messageNoAmount}
+    data-contact={contactHref}
+  >
+    <div class="flex items-center justify-center gap-3 text-sun">
+      <Motif name="dashes" class="hidden h-5 w-6 shrink-0 sm:block" />
+      <h2 class="text-center font-heading text-2xl font-bold text-ink sm:text-3xl">{d.title}</h2>
+      <Motif name="dashes" class="hidden h-5 w-6 shrink-0 sm:block" />
+    </div>
+
+    <fieldset class="mx-auto flex rounded-pill bg-sky-tint p-1">
+      <legend class="sr-only">{d.frequencyLabel}</legend>
+      {
+        frequencies.map((f, i) => (
+          <label class="cursor-pointer rounded-pill px-4 py-2.5 text-sm font-bold text-royal transition-colors has-[:checked]:bg-royal has-[:checked]:text-cream has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky sm:px-7 sm:text-base">
+            <input type="radio" name="frequency" value={f} checked={i === 0} class="sr-only" />
+            {d[f]}
+          </label>
+        ))
+      }
+    </fieldset>
+
+    {
+      frequencies.map((f, fi) => (
+        <fieldset data-panel={f} class:list={['grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4', { hidden: fi !== 0 }]}>
+          <legend class="sr-only">{d[f]}</legend>
+          {d.tiers[f].map((tier, i) => (
+            <label class="flex cursor-pointer flex-col gap-3 rounded-[22px] border-2 border-border-soft bg-white p-2 transition-colors hover:border-marigold has-[:checked]:border-royal-dark has-[:checked]:bg-marigold has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky">
+              <input type="radio" name={`amount-${f}`} value={tier.amount} checked={i === defaultIndex} class="sr-only" />
+              <img src={tier.photo} alt="" loading="lazy" class="h-28 w-full rounded-2xl object-cover sm:h-36" />
+              <span class="px-2 font-heading text-2xl font-extrabold leading-none text-royal-dark sm:text-4xl">
+                {formatAmount(tier.amount)}
+                {f === 'monthly' && <span class="font-sans text-sm font-bold"> / {d.perMonth}</span>}
+              </span>
+              <span class="px-2 pb-2 text-sm leading-snug text-body">{tier.body}</span>
+            </label>
+          ))}
+          <label class="flex cursor-pointer flex-col gap-3 rounded-[22px] border-2 border-border-soft bg-white p-2 transition-colors hover:border-marigold has-[:checked]:border-royal-dark has-[:checked]:bg-marigold has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-sky">
+            <input type="radio" name={`amount-${f}`} value="custom" class="sr-only" />
+            <img src={d.customPhoto} alt="" loading="lazy" class="h-28 w-full rounded-2xl object-cover sm:h-36" />
+            <span class="px-2 text-sm font-semibold text-body">{d.customLabel}</span>
+            <span class="mt-auto flex items-center gap-1 px-2 pb-3">
+              <span class="font-heading text-2xl font-extrabold text-royal-dark">{d.currency}</span>
+              <input
+                type="text"
+                inputmode="numeric"
+                data-custom
+                aria-label={d.customAria}
+                class="w-full min-w-0 border-b-2 border-royal-dark bg-transparent px-1 py-1 font-heading text-xl font-bold text-royal-dark outline-none"
+              />
+            </span>
+          </label>
+        </fieldset>
+      ))
+    }
+
+    <div class="flex flex-col items-center gap-3 text-center">
+      <Button variant="primary" href={defaultHref} class="min-w-64">
+        <span data-cta-label>{`${d.cta} ${defaultAmount}`}</span>
+      </Button>
+      <p class="max-w-md text-xs leading-relaxed text-muted">{d.note}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-donation]').forEach((box) => {
+    const ds = box.dataset;
+    const cta = box.querySelector<HTMLAnchorElement>('a:has([data-cta-label])');
+    const ctaLabel = box.querySelector<HTMLElement>('[data-cta-label]');
+    const panels = box.querySelectorAll<HTMLElement>('[data-panel]');
+    const fmt = new Intl.NumberFormat(ds.locale);
+
+    const frequency = () =>
+      (box.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value ?? 'once') as 'once' | 'monthly';
+
+    const update = () => {
+      const f = frequency();
+      panels.forEach((p) => p.classList.toggle('hidden', p.dataset.panel !== f));
+      const panel = box.querySelector<HTMLElement>(`[data-panel="${f}"]`);
+      const picked = panel?.querySelector<HTMLInputElement>(`input[name="amount-${f}"]:checked`);
+      let amount = 0;
+      if (picked?.value === 'custom') {
+        const raw = panel?.querySelector<HTMLInputElement>('[data-custom]')?.value ?? '';
+        amount = Number(raw.replace(/\D/g, ''));
+      } else if (picked) {
+        amount = Number(picked.value);
+      }
+      const amountText = amount > 0 ? `${ds.currency}${fmt.format(amount)}` : '';
+      const label = amountText
+        ? `${ds.cta} ${amountText}${f === 'monthly' ? ` ${ds.perMonth}` : ''}`
+        : ds.cta ?? '';
+      const template = (f === 'monthly' ? ds.msgMonthly : ds.msgOnce) ?? '';
+      const message = amountText ? template.replace('{amount}', amountText) : ds.msgNone ?? '';
+      if (ctaLabel) ctaLabel.textContent = label;
+      if (cta) cta.href = `${ds.contact}?motivo=donate&mensaje=${encodeURIComponent(message)}`;
+    };
+
+    box.addEventListener('change', update);
+    box.querySelectorAll<HTMLInputElement>('[data-custom]').forEach((input) => {
+      // Typing or clicking into the custom amount selects that tile.
+      const selectTile = () => {
+        const radio = input.closest('label')?.querySelector<HTMLInputElement>('input[type="radio"]');
+        if (radio) radio.checked = true;
+        update();
+      };
+      input.addEventListener('focus', selectTile);
+      input.addEventListener('input', () => {
+        const digits = input.value.replace(/\D/g, '');
+        input.value = digits ? fmt.format(Number(digits)) : '';
+        selectTile();
+      });
+    });
+    update();
+  });
+</script>
