@@ -1,36 +1,34 @@
 # nayuve.org
 
-The public website for Fundación Nayuve, built with [Astro](https://astro.build) + Tailwind CSS v4, styled from the org's brand system.
+The public website of Fundación Nayuve, built with [Astro](https://astro.build) + Tailwind CSS v4. Live at https://nayuve.org (Spanish) and https://nayuve.org/en (English).
+
+For how the site is hosted, the brand rules and how to work on it, see [CLAUDE.md](CLAUDE.md). For the foundation itself (mission, programs, key messages), see [biancawilk/nayuve](https://github.com/biancawilk/nayuve).
 
 ## Structure
 
 ```
-design/nayuve-brand-basics-v2.dc.html   → canonical brand reference (colors, type, components)
-src/styles/global.css                   → brand tokens as Tailwind @theme values
-src/i18n/{es,en}.ts                      → all page copy, Spanish (default) and English
-src/components/                         → Logo, Navbar, Footer, Button, Badge, Card, FormField, SectionHeading
-src/layouts/Layout.astro                → shared page shell (head, nav, footer)
-src/pages/*.astro                       → Spanish pages (unprefixed: /, /voluntariado, /dona, /transparencia, /contacto)
-src/pages/en/*.astro                    → English mirrors (/en, /en/voluntariado, ...)
-public/images/, public/documents/       → real photos and transparency PDFs go here (see the README in each)
+src/i18n/{es,en}.ts              → all page text, Spanish (default) and English
+src/pages/*.astro, src/pages/en/ → thin routes: /, /dona, /voluntariado, /transparencia, /contacto (+ /en/…), 404
+src/pages/api/contact.ts         → contact form endpoint (Vercel function → Resend → fundacion@nayuve.org)
+src/components/pages/            → one component per subpage, shared by both languages
+src/components/                  → HomeHero, HomeSections, DonationBox, PageHero, CtaBand, Motif (logo patterns),
+                                   Navbar, Footer, Card, Button, SectionHeading, …
+src/layouts/Layout.astro         → page shell: head + sharing tags, menu, footer
+src/styles/global.css            → brand tokens (Tailwind @theme)
+public/images/                   → photos (children's photos only with parents' consent)
+public/documents/                → transparency PDFs
+design/                          → older export of the brand guide; the current one is on claude.ai (see CLAUDE.md)
 ```
 
 ## Commands
 
 | Command           | Action                                      |
-| :----------------- | :------------------------------------------ |
-| `npm install`       | Install dependencies                        |
-| `npm run dev`        | Start the dev server at `localhost:4321`    |
-| `npm run build`      | Build the static site to `./dist/`          |
-| `npm run preview`    | Preview the production build locally        |
+| :---------------- | :------------------------------------------ |
+| `npm install`     | Install dependencies                        |
+| `npm run dev`     | Start the dev server at `localhost:4321`    |
+| `npm run build`   | Build the site (must pass before pushing)   |
+| `npm run preview` | Preview the production build locally        |
 
-## Before going live
+## Publishing
 
-1. **Photos** — drop real photography into `public/images/` and swap the placeholder blocks in `src/pages/*.astro` for real images.
-2. **Transparency PDFs** — add `politica-proteccion-datos.pdf` and `estatutos.pdf` to `public/documents/`.
-3. **Contact form** — `src/pages/contacto.astro` and `src/pages/en/contacto.astro` post to a placeholder Formspree URL (`FORM_ACTION`). Create a free [Formspree](https://formspree.io) form (or swap in a different backend) and update that constant in both files.
-4. **Deploy** — import this repo into [Vercel](https://vercel.com/new); the Astro framework preset is auto-detected, no config needed. Point the `nayuve.org` domain at the new deployment once you're happy with it.
-
-## Updating the brand system
-
-`design/nayuve-brand-basics-v2.dc.html` is the source of truth for the visual language. If it changes, update the matching tokens in `src/styles/global.css`'s `@theme` block (colors, fonts, radii) rather than hardcoding new values in individual pages.
+Every push to `main` is deployed to nayuve.org by Vercel within about a minute; other branches get a preview link. The contact form needs the `RESEND_API_KEY` environment variable in Vercel (Production + Preview).
