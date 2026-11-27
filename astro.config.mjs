@@ -1,9 +1,11 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
 import sitemap from '@astrojs/sitemap';
+
+import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
@@ -30,4 +32,20 @@ export default defineConfig({
       },
     }),
   ],
+
+  // All pages stay static; only /api/contact runs on the server (as a Vercel function).
+  adapter: vercel(),
+
+  // Contact form settings, read at runtime on Vercel (Settings → Environment Variables).
+  env: {
+    schema: {
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_TO: envField.string({ context: 'server', access: 'secret', default: 'fundacion@nayuve.org' }),
+      CONTACT_FROM: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: 'Formulario Nayuve <formulario@nayuve.org>',
+      }),
+    },
+  },
 });

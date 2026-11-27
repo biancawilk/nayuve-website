@@ -20,8 +20,13 @@ const c = useTranslations(lang).contact;
   <section class="relative z-10 mx-auto -mt-24 max-w-5xl px-4 pb-20 sm:-mt-28 sm:px-6">
     <div class="grid gap-6 lg:grid-cols-[3fr_2fr]">
       <div class="rounded-card bg-white p-6 shadow-xl shadow-ink/5 sm:p-8">
-        <!-- Sent with JavaScript to the same backend as the previous site (see src/lib/contactForm.ts) -->
-        <form id="contact-form" class="flex flex-col gap-5" data-sending={c.form.sending}>
+        <!-- Sent with JavaScript to /api/contact (src/pages/api/contact.ts), which emails it through Resend -->
+        <form id="contact-form" class="flex flex-col gap-5" data-sending={c.form.sending} data-lang={lang}>
+          <!-- Anti-spam: hidden from people, but simple bots fill it in -->
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
           <FormField kind="text" id="name" name="name" label={`${c.form.name} *`} required />
           <FormField kind="email" id="email" name="email" label={`${c.form.email} *`} required />
           <FormField kind="tel" id="phone" name="phone" label={c.form.phone} />
@@ -118,6 +123,8 @@ const c = useTranslations(lang).contact;
           telefono: value('phone'),
           motivo: value('reason'),
           mensaje: value('message'),
+          lang: form.dataset.lang === 'en' ? 'en' : 'es',
+          website: value('website'),
         });
         form.reset();
         form.classList.add('hidden');

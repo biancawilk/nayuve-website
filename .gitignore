@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # large source media (not used by the site)
 design/video/
+.vercel
