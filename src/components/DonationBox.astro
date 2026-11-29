@@ -32,6 +32,13 @@ const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d
     data-msg-monthly={d.messageMonthly}
     data-msg-none={d.messageNoAmount}
     data-contact={contactHref}
+    data-lang={lang}
+    data-pay-online={d.payOnline ? 'true' : undefined}
+    data-note-online={d.noteOnline}
+    data-note-contact={d.note}
+    data-opening={d.opening}
+    data-error-amount={d.errorAmount}
+    data-error-generic={d.errorGeneric}
   >
     <div class="flex items-center justify-center gap-3 text-sun">
       <Motif name="dashes" class="hidden h-5 w-6 shrink-0 sm:block" />
@@ -89,18 +96,45 @@ const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d
       <Button variant="primary" href={defaultHref} class="min-w-64">
         <span data-cta-label>{`${d.cta} ${defaultAmount}`}</span>
       </Button>
-      <p class="max-w-md text-xs leading-relaxed text-muted">{d.note}</p>
+      <p data-error role="alert" class="hidden rounded-2xl bg-sun-tint px-4 py-3 text-sm font-semibold text-sun-text"></p>
+      <p data-note class="max-w-md text-xs leading-relaxed text-muted">{d.payOnline ? d.noteOnline : d.note}</p>
     </div>
   </div>
 </section>
 
 <script>
+  // One-off donations (in pesos) open Wompi's payment window; monthly ones go to the contact form.
+  // Docs: https://docs.wompi.co/docs/colombia/widget-checkout-web/
+  type WompiResult = { transaction?: { id: string } };
+  type WompiCheckout = new (options: Record<string, unknown>) => { open: (cb: (r: WompiResult) => void) => void };
+  const WIDGET_SRC = 'https://checkout.wompi.co/widget.js';
+  let widgetLoading: Promise<WompiCheckout> | undefined;
+  const loadWidget = () =>
+    (widgetLoading ??= new Promise<WompiCheckout>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = WIDGET_SRC;
+      script.onload = () => {
+        const W = (window as unknown as { WidgetCheckout?: WompiCheckout }).WidgetCheckout;
+        if (W) resolve(W);
+        else reject(new Error('WidgetCheckout missing'));
+      };
+      script.onerror = () => {
+        widgetLoading = undefined;
+        reject(new Error('Could not load the Wompi widget'));
+      };
+      document.head.append(script);
+    }));
+
   document.querySelectorAll<HTMLElement>('[data-donation]').forEach((box) => {
     const ds = box.dataset;
     const cta = box.querySelector<HTMLAnchorElement>('a:has([data-cta-label])');
     const ctaLabel = box.querySelector<HTMLElement>('[data-cta-label]');
     const panels = box.querySelectorAll<HTMLElement>('[data-panel]');
+    const note = box.querySelector<HTMLElement>('[data-note]');
+    const error = box.querySelector<HTMLElement>('[data-error]');
     const fmt = new Intl.NumberFormat(ds.locale);
+    let currentAmount = 0;
+    let busy = false;
 
     const frequency = () =>
       (box.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value ?? 'once') as 'once' | 'monthly';
@@ -117,6 +151,9 @@ const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d
       } else if (picked) {
         amount = Number(picked.value);
       }
+      currentAmount = amount;
+      error?.classList.add('hidden');
+      if (note) note.textContent = (ds.payOnline && f === 'once' ? ds.noteOnline : ds.noteContact) ?? '';
       const amountText = amount > 0 ? `${ds.currency}${fmt.format(amount)}` : '';
       const label = amountText
         ? `${ds.cta} ${amountText}${f === 'monthly' ? ` ${ds.perMonth}` : ''}`
@@ -126,6 +163,63 @@ const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d
       if (ctaLabel) ctaLabel.textContent = label;
       if (cta) cta.href = `${ds.contact}?motivo=donate&mensaje=${encodeURIComponent(message)}`;
     };
+
+    const showError = (text: string) => {
+      if (!error) return;
+      error.textContent = text;
+      error.classList.remove('hidden');
+    };
+
+    cta?.addEventListener('click', async (event) => {
+      if (!ds.payOnline || frequency() !== 'once') return; // monthly: follow the link to the contact form
+      event.preventDefault();
+      if (busy) return;
+      if (currentAmount < 1000) {
+        showError(ds.errorAmount ?? '');
+        box.querySelector<HTMLInputElement>('[data-panel="once"] [data-custom]')?.focus();
+        return;
+      }
+      const fallbackHref = cta.href;
+      const label = ctaLabel?.textContent ?? '';
+      busy = true;
+      if (ctaLabel) ctaLabel.textContent = ds.opening ?? label;
+      try {
+        const res = await fetch('/api/wompi/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amount: currentAmount, lang: ds.lang }),
+        });
+        // Wompi isn't set up on this copy of the site: arrange the donation through the contact form.
+        if (res.status === 503) {
+          window.location.href = fallbackHref;
+          return;
+        }
+        const pay = await res.json();
+        if (!res.ok || !pay.ok) {
+          showError((pay.error === 'invalid_amount' ? ds.errorAmount : ds.errorGeneric) ?? '');
+          return;
+        }
+        const WidgetCheckout = await loadWidget();
+        new WidgetCheckout({
+          currency: pay.currency,
+          amountInCents: pay.amountInCents,
+          reference: pay.reference,
+          publicKey: pay.publicKey,
+          signature: { integrity: pay.signature },
+          redirectUrl: pay.redirectUrl,
+        }).open((result) => {
+          // Payment finished: show how it went on our thank-you page.
+          const id = result?.transaction?.id;
+          if (id) window.location.href = `${pay.redirectUrl}?id=${encodeURIComponent(id)}`;
+        });
+      } catch (err) {
+        console.error('Wompi checkout:', err);
+        showError(ds.errorGeneric ?? '');
+      } finally {
+        busy = false;
+        if (ctaLabel) ctaLabel.textContent = label;
+      }
+    });
 
     box.addEventListener('change', update);
     box.querySelectorAll<HTMLInputElement>('[data-custom]').forEach((input) => {

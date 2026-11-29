@@ -51,7 +51,13 @@ export default {
       customAria: 'Monto en pesos colombianos',
       customPhoto: '/images/vol7.jpg',
       cta: 'Quiero donar',
-      note: 'Por ahora coordinamos cada donación contigo: al continuar te llevamos al formulario de contacto.',
+      // One-off donations are paid online with Wompi (in pesos). Monthly ones go to the contact form.
+      payOnline: true,
+      noteOnline: 'Pagas de forma segura con Wompi, la pasarela de pagos de Bancolombia.',
+      note: 'Las donaciones mensuales las coordinamos contigo: al continuar te llevamos al formulario de contacto.',
+      opening: 'Abriendo el pago…',
+      errorAmount: 'Escribe un monto de al menos $1.000.',
+      errorGeneric: 'No pudimos abrir el pago. Intenta de nuevo en un momento o escríbenos.',
       messageOnce: 'Hola, me gustaría hacer una donación única de {amount}.',
       messageMonthly: 'Hola, me gustaría hacer una donación mensual de {amount}.',
       messageNoAmount: 'Hola, me gustaría hacer una donación.',
@@ -237,6 +243,33 @@ export default {
       body: 'Grande o pequeño, cada aporte nos ayuda a hacer más por la niñez de Pereira.',
       cta: 'Donar ahora',
     },
+  },
+  donateThanks: {
+    kicker: 'Dona',
+    title: 'Gracias por donar',
+    description: 'Confirmación de tu donación a la Fundación Nayuve.',
+    photo: { src: '/images/vol2.jpg', alt: 'Un niño muestra su creación en plastilina' },
+    checking: { title: 'Estamos confirmando tu donación', body: 'Esto toma solo unos segundos.' },
+    approved: {
+      title: '¡Gracias por tu donación!',
+      body: 'Recibimos tu aporte de {amount}. Con él ayudas a que niñas y niños tengan un lugar seguro para jugar, aprender y creer en sí mismos.',
+    },
+    pending: {
+      title: 'Tu pago está en proceso',
+      body: 'Wompi todavía está confirmando tu pago de {amount}. Puede tardar unos minutos. Si tienes dudas, escríbenos y lo revisamos contigo.',
+    },
+    failed: {
+      title: 'El pago no se completó',
+      body: 'Tu donación no se procesó. Puedes intentarlo de nuevo, con el mismo medio de pago o con otro, o escribirnos si necesitas ayuda.',
+    },
+    unknown: {
+      title: 'Gracias por querer donar',
+      body: 'No pudimos confirmar el estado de tu pago. Si ya pagaste, no te preocupes: escríbenos y lo revisamos contigo.',
+    },
+    referenceLabel: 'Número de referencia',
+    tryAgain: 'Intentar de nuevo',
+    contact: 'Escríbenos',
+    home: 'Volver al inicio',
   },
   transparency: {
     kicker: 'Transparencia',

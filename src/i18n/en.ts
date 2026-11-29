@@ -51,7 +51,13 @@ export default {
       customAria: 'Amount in US dollars',
       customPhoto: '/images/vol7.jpg',
       cta: 'Donate',
+      // Wompi only takes Colombian pesos, so the English (US$) box keeps using the contact form for now.
+      payOnline: false,
+      noteOnline: 'You pay securely with Wompi, the payment gateway run by Bancolombia.',
       note: 'For now we arrange each donation with you personally: continuing takes you to our contact form.',
+      opening: 'Opening payment…',
+      errorAmount: 'Please enter an amount of at least COP 1,000.',
+      errorGeneric: "We couldn't open the payment. Please try again in a moment or write to us.",
       messageOnce: "Hi, I'd like to make a one-off donation of {amount}.",
       messageMonthly: "Hi, I'd like to make a monthly donation of {amount}.",
       messageNoAmount: "Hi, I'd like to make a donation.",
@@ -237,6 +243,33 @@ export default {
       body: 'Big or small, every contribution helps us do more for the children of Pereira.',
       cta: 'Donate now',
     },
+  },
+  donateThanks: {
+    kicker: 'Donate',
+    title: 'Thank you for donating',
+    description: 'Confirmation of your donation to Fundación Nayuve.',
+    photo: { src: '/images/vol2.jpg', alt: 'A boy shows his clay creation' },
+    checking: { title: "We're confirming your donation", body: 'This only takes a few seconds.' },
+    approved: {
+      title: 'Thank you for your donation!',
+      body: 'We received your gift of {amount}. It helps children have a safe place to play, learn and believe in themselves.',
+    },
+    pending: {
+      title: 'Your payment is being processed',
+      body: "Wompi is still confirming your payment of {amount}. It can take a few minutes. If you have any questions, write to us and we'll check it with you.",
+    },
+    failed: {
+      title: "The payment didn't go through",
+      body: 'Your donation was not processed. You can try again, with the same payment method or another one, or write to us if you need help.',
+    },
+    unknown: {
+      title: 'Thank you for wanting to donate',
+      body: "We couldn't confirm your payment status. If you already paid, don't worry: write to us and we'll check it with you.",
+    },
+    referenceLabel: 'Reference number',
+    tryAgain: 'Try again',
+    contact: 'Write to us',
+    home: 'Back to home',
   },
   transparency: {
     kicker: 'Transparency',

@@ -14,6 +14,7 @@ export const routes = {
   home: '',
   volunteer: 'voluntariado',
   donate: 'dona',
+  donateThanks: 'dona/gracias',
   transparency: 'transparencia',
   contact: 'contacto',
 } as const;

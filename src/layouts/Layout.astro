@@ -11,8 +11,10 @@ interface Props {
   description: string;
   /** The page opens on a full-colour hero: the menu has no bar at the top and becomes solid on scroll. */
   flatMenu?: boolean;
+  /** Keep the page out of Google (e.g. the donation thank-you page). */
+  noindex?: boolean;
 }
-const { lang, slug, title, description, flatMenu = false } = Astro.props;
+const { lang, slug, title, description, flatMenu = false, noindex = false } = Astro.props;
 
 // Social sharing (WhatsApp, Facebook, X…) and search engines
 const site = Astro.site ?? new URL('https://nayuve.org');
@@ -38,6 +40,7 @@ const alternates = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="description" content={description} />
     <title>{fullTitle}</title>
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="sitemap" href="/sitemap-index.xml" />

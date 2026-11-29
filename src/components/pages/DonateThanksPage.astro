@@ -1,0 +1,102 @@
+---
+/**
+ * /dona/gracias — where Wompi sends donors after paying (it adds ?id=<transaction id>).
+ * The page is static; the script asks /api/wompi/transaction how the payment went and shows the matching message.
+ */
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../PageHero.astro';
+import Button from '../Button.astro';
+import { routes, localizedPath, useTranslations, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const g = t.donateThanks;
+const locale = t.home.donation.locale;
+
+const states = {
+  checking: g.checking,
+  approved: g.approved,
+  pending: g.pending,
+  failed: g.failed,
+  unknown: g.unknown,
+};
+const home = localizedPath(routes.home, lang);
+const donate = `${localizedPath(routes.donate, lang)}#dona-ahora`;
+const contact = `${localizedPath(routes.contact, lang)}?motivo=donate`;
+const outline = 'border-cream! bg-transparent! text-cream! hover:bg-cream/10!';
+---
+
+<Layout lang={lang} slug={routes.donateThanks} title={g.title} description={g.description} flatMenu noindex>
+  <div data-thanks data-states={JSON.stringify(states)} data-locale={locale} class="contents">
+    <PageHero kicker={g.kicker} title={g.checking.title} body={g.checking.body} photo={g.photo}>
+      <p data-reference class="hidden text-sm text-cream/80">
+        {g.referenceLabel}: <strong class="font-bold text-cream" data-reference-value></strong>
+      </p>
+      <Fragment slot="actions">
+        <div data-show="approved" class="hidden flex-wrap gap-3">
+          <Button variant="accent" href={home}>{g.home}</Button>
+        </div>
+        <div data-show="pending" class="hidden flex-wrap gap-3">
+          <Button variant="accent" href={contact}>{g.contact}</Button>
+          <Button variant="outline" href={home} class={outline}>{g.home}</Button>
+        </div>
+        <div data-show="failed unknown" class="hidden flex-wrap gap-3">
+          <Button variant="accent" href={donate}>{g.tryAgain}</Button>
+          <Button variant="outline" href={contact} class={outline}>{g.contact}</Button>
+        </div>
+      </Fragment>
+    </PageHero>
+    <div class="pb-20"></div>
+  </div>
+</Layout>
+
+<script>
+  type State = 'checking' | 'approved' | 'pending' | 'failed' | 'unknown';
+  const root = document.querySelector<HTMLElement>('[data-thanks]');
+  if (root) {
+    const texts = JSON.parse(root.dataset.states ?? '{}') as Record<State, { title: string; body: string }>;
+    // The hero's title and paragraph (PageHero renders them as the page's h1 and the <p> right after it).
+    const title = root.querySelector('h1');
+    const body = title?.nextElementSibling as HTMLElement | null;
+
+    const show = (state: State, amount?: number, currency?: string, reference?: string) => {
+      const amountText =
+        amount && currency
+          ? new Intl.NumberFormat(root.dataset.locale, { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount)
+          : '';
+      if (title) title.textContent = texts[state].title;
+      if (body) body.textContent = texts[state].body.replace('{amount}', amountText);
+      root.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => {
+        const visible = el.dataset.show?.split(' ').includes(state);
+        el.classList.toggle('hidden', !visible);
+        el.classList.toggle('flex', !!visible);
+      });
+      const ref = root.querySelector<HTMLElement>('[data-reference]');
+      const refValue = root.querySelector<HTMLElement>('[data-reference-value]');
+      if (ref && refValue && reference) {
+        refValue.textContent = reference;
+        ref.classList.remove('hidden');
+      }
+    };
+
+    const id = new URLSearchParams(window.location.search).get('id');
+    const check = async (attempt = 0): Promise<void> => {
+      if (!id) return show('unknown');
+      try {
+        const res = await fetch(`/api/wompi/transaction?id=${encodeURIComponent(id)}`);
+        const tx = await res.json();
+        if (!res.ok || !tx.ok) return show('unknown');
+        const state: State = tx.status === 'APPROVED' ? 'approved' : tx.status === 'PENDING' ? 'pending' : 'failed';
+        show(state, tx.amount, tx.currency, tx.reference);
+        // Some payments (PSE, Nequi…) take a moment: keep checking for about half a minute.
+        if (state === 'pending' && attempt < 10) setTimeout(() => check(attempt + 1), 3000);
+      } catch {
+        show('unknown');
+      }
+    };
+    check();
+  }
+</script>
