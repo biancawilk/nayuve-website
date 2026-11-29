@@ -88,7 +88,7 @@ export default {
         { title: 'Apoyo en materias escolares', body: 'Acompañamiento con las tareas y materias del colegio.', photo: '/images/carta.jpg', alt: 'Un niño escribiendo' },
         { title: 'Talleres deportivos', body: 'Movimiento, juego limpio y trabajo en equipo.', photo: '/images/dona6.jpg', alt: 'Niños en un juego al aire libre' },
         { title: 'Charlas con profesionales', body: 'Personas que comparten su experiencia y abren nuevos horizontes.', photo: '/images/vol5.jpg', alt: 'Grupo de niños en una actividad' },
-        { title: 'Escuela de padres', body: 'Espacios para que las familias acompañen el crecimiento de sus hijos.', photo: '/images/dona5.jpg', alt: 'Familias y niños alrededor de una mesa' },
+        { title: 'Acompañamiento a familias', body: 'Espacios para que las familias acompañen el crecimiento de sus hijas e hijos.', photo: '/images/dona5.jpg', alt: 'Familias y niños alrededor de una mesa' },
         { title: 'Paseos y salidas recreativas', body: 'Conocer nuevos lugares y vivir experiencias en grupo.', photo: '/images/dona2.jpg', alt: 'Paseo en grupo por el barrio' },
       ],
     },

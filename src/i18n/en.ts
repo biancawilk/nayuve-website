@@ -88,7 +88,7 @@ export default {
         { title: 'Homework support', body: 'Help with homework and school subjects.', photo: '/images/carta.jpg', alt: 'A child writing' },
         { title: 'Sports workshops', body: 'Movement, fair play, and teamwork.', photo: '/images/dona6.jpg', alt: 'Children playing a game outdoors' },
         { title: 'Talks with professionals', body: 'People who share their experience and open new horizons.', photo: '/images/vol5.jpg', alt: 'A group of children in an activity' },
-        { title: 'Parenting school', body: "Spaces that help families support their children's growth.", photo: '/images/dona5.jpg', alt: 'Families and children around a table' },
+        { title: 'Supporting families', body: "Spaces that help families support their children's growth.", photo: '/images/dona5.jpg', alt: 'Families and children around a table' },
         { title: 'Trips & outings', body: 'Discovering new places and sharing experiences as a group.', photo: '/images/dona2.jpg', alt: 'A group walk through the neighborhood' },
       ],
     },
