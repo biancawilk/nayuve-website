@@ -312,6 +312,12 @@ export default {
       successBody: 'We received your message and will reply within the next business days.',
       sendAnother: 'Send another message',
       error: 'There was a problem sending your message. Please try again.',
+      privacy: {
+        before: 'By sending this form, you agree that we use your details only to reply to you, as described in our ',
+        link: 'data protection policy',
+        after: ' (in Spanish).',
+        href: '/documents/politica-proteccion-datos.pdf',
+      },
     },
     infoTitle: 'Contact information',
     infoIntro: 'Or reach us directly:',

@@ -312,6 +312,12 @@ export default {
       successBody: 'Recibimos tu mensaje y te responderemos en los próximos días hábiles.',
       sendAnother: 'Enviar otro mensaje',
       error: 'Hubo un problema al enviar tu mensaje. Por favor intenta de nuevo.',
+      privacy: {
+        before: 'Al enviar este formulario, aceptas que usemos tus datos solo para responderte, según nuestra ',
+        link: 'política de protección de datos',
+        after: '.',
+        href: '/documents/politica-proteccion-datos.pdf',
+      },
     },
     infoTitle: 'Información de contacto',
     infoIntro: 'O contáctanos directamente:',

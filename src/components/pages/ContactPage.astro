@@ -42,6 +42,14 @@ const c = useTranslations(lang).contact;
           <p id="contact-error" role="alert" class="hidden rounded-2xl bg-sun-tint px-4 py-3 text-sm font-semibold text-sun-text">
             {c.form.error}
           </p>
+          <p class="text-sm leading-relaxed text-body">
+            {c.form.privacy.before}<a
+              href={c.form.privacy.href}
+              target="_blank"
+              rel="noopener"
+              class="font-semibold text-royal underline underline-offset-4 hover:text-royal-dark"
+            >{c.form.privacy.link}</a>{c.form.privacy.after}
+          </p>
           <Button variant="primary" type="submit" class="self-start">{c.form.submit}</Button>
         </form>
 
