@@ -273,12 +273,35 @@ export default {
         'Simple surveys and close follow-up',
       ],
     },
+    governance: {
+      title: 'Who runs the foundation',
+      body: 'Fundación Nayuve is a non-profit organization, tax ID (NIT) 902.038.947-6, registered with the Pereira Chamber of Commerce on 20 February 2026.',
+      groups: [
+        {
+          title: 'Board of Directors',
+          note: 'Term 2026–2028',
+          people: [
+            { name: 'Bianca Maria Wilk', role: 'President and Legal Representative' },
+            { name: 'Natalia Andrea Neira Ochoa', role: 'Vice President, Secretary and Alternate Legal Representative' },
+            { name: 'Carlos Andrés Saavedra Jaramillo', role: 'Board Member and Treasurer' },
+          ],
+        },
+        {
+          title: 'Statutory auditor',
+          note: 'Certified public accountant',
+          people: [{ name: 'Angela María Ospina Arango', role: 'Statutory Auditor' }],
+        },
+      ],
+    },
     documents: {
       title: 'Documents & reports',
       body: 'We’re preparing these documents and will publish more as we grow.',
       available: [
         { title: 'Personal data protection policy', href: '/documents/politica-proteccion-datos.pdf' },
         { title: 'Foundation bylaws', href: '/documents/estatutos.pdf' },
+        { title: 'Certificate of existence and legal representation (March 2026)', href: '/documents/certificado-existencia.pdf' },
+        { title: 'Tax registration (RUT)', href: '/documents/rut.pdf' },
+        { title: 'Volunteer rules and principles', href: '/documents/reglamento-voluntariado.pdf' },
       ],
       upcoming: ['Annual activity report', 'Donation usage report', 'Child protection policies'],
       upcomingLabel: 'Coming soon',

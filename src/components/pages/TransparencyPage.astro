@@ -81,6 +81,34 @@ const trackingIcons = ['calendar', 'users', 'chat', 'check-circle'] as const;
     </div>
   </section>
 
+  <!-- Who runs the foundation: Board and statutory auditor -->
+  <section class="mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-20 sm:px-6">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <SectionHeading title={p.governance.title} />
+      <p class="text-lg leading-relaxed text-body">{p.governance.body}</p>
+    </div>
+    <div class="grid gap-5 lg:grid-cols-[2fr_1fr]">
+      {
+        p.governance.groups.map((group) => (
+          <div class="flex flex-col gap-4 rounded-card border border-border-soft bg-white p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="font-heading text-xl font-bold text-ink">{group.title}</h3>
+              <span class="text-sm font-semibold text-sun-text">{group.note}</span>
+            </div>
+            <ul class="grid gap-3">
+              {group.people.map((person) => (
+                <li class="rounded-2xl bg-sky-tint px-4 py-3">
+                  <span class="block font-bold text-ink">{person.name}</span>
+                  <span class="block text-sm leading-relaxed text-body">{person.role}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
   <!-- Documents -->
   <section class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-20 sm:px-6">
     <div class="flex max-w-2xl flex-col gap-4">

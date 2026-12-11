@@ -273,12 +273,35 @@ export default {
         'Encuestas simples y seguimiento cercano',
       ],
     },
+    governance: {
+      title: 'Quién dirige la fundación',
+      body: 'La Fundación Nayuve es una entidad sin ánimo de lucro, con NIT 902.038.947-6, inscrita en la Cámara de Comercio de Pereira el 20 de febrero de 2026.',
+      groups: [
+        {
+          title: 'Junta Directiva',
+          note: 'Período 2026–2028',
+          people: [
+            { name: 'Bianca Maria Wilk', role: 'Presidenta y Representante Legal' },
+            { name: 'Natalia Andrea Neira Ochoa', role: 'Vicepresidenta, Secretaria y Representante Legal Suplente' },
+            { name: 'Carlos Andrés Saavedra Jaramillo', role: 'Vocal y Tesorero' },
+          ],
+        },
+        {
+          title: 'Revisoría fiscal',
+          note: 'Contadora pública',
+          people: [{ name: 'Angela María Ospina Arango', role: 'Revisora Fiscal' }],
+        },
+      ],
+    },
     documents: {
       title: 'Documentos y reportes',
       body: 'Estamos preparando estos documentos. Iremos publicando más a medida que crecemos.',
       available: [
         { title: 'Políticas de protección de datos personales', href: '/documents/politica-proteccion-datos.pdf' },
         { title: 'Estatutos de la fundación', href: '/documents/estatutos.pdf' },
+        { title: 'Certificado de existencia y representación legal (marzo de 2026)', href: '/documents/certificado-existencia.pdf' },
+        { title: 'RUT', href: '/documents/rut.pdf' },
+        { title: 'Reglamento y principios del voluntariado', href: '/documents/reglamento-voluntariado.pdf' },
       ],
       upcoming: ['Informe anual de actividades', 'Reporte de uso de donaciones', 'Políticas de protección infantil'],
       upcomingLabel: 'Próximamente',
