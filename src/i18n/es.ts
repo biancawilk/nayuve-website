@@ -94,7 +94,7 @@ export default {
         { title: 'Apoyo en materias escolares', body: 'Acompañamiento con las tareas y materias del colegio.', photo: '/images/carta.jpg', alt: 'Un niño escribiendo' },
         { title: 'Talleres deportivos', body: 'Movimiento, juego limpio y trabajo en equipo.', photo: '/images/dona6.jpg', alt: 'Niños en un juego al aire libre' },
         { title: 'Charlas con profesionales', body: 'Personas que comparten su experiencia y abren nuevos horizontes.', photo: '/images/vol5.jpg', alt: 'Grupo de niños en una actividad' },
-        { title: 'Escuela de padres', body: 'Espacios para que las familias acompañen el crecimiento de sus hijos.', photo: '/images/dona5.jpg', alt: 'Familias y niños alrededor de una mesa' },
+        { title: 'Acompañamiento a familias', body: 'Espacios para que las familias acompañen el crecimiento de sus hijas e hijos.', photo: '/images/dona5.jpg', alt: 'Familias y niños alrededor de una mesa' },
         { title: 'Paseos y salidas recreativas', body: 'Conocer nuevos lugares y vivir experiencias en grupo.', photo: '/images/dona2.jpg', alt: 'Paseo en grupo por el barrio' },
       ],
     },
@@ -306,12 +306,35 @@ export default {
         'Encuestas simples y seguimiento cercano',
       ],
     },
+    governance: {
+      title: 'Quién dirige la fundación',
+      body: 'La Fundación Nayuve es una entidad sin ánimo de lucro, con NIT 902.038.947-6, inscrita en la Cámara de Comercio de Pereira el 20 de febrero de 2026.',
+      groups: [
+        {
+          title: 'Junta Directiva',
+          note: 'Período 2026–2028',
+          people: [
+            { name: 'Bianca Maria Wilk', role: 'Presidenta y Representante Legal' },
+            { name: 'Natalia Andrea Neira Ochoa', role: 'Vicepresidenta, Secretaria y Representante Legal Suplente' },
+            { name: 'Carlos Andrés Saavedra Jaramillo', role: 'Vocal y Tesorero' },
+          ],
+        },
+        {
+          title: 'Revisoría fiscal',
+          note: 'Contadora pública',
+          people: [{ name: 'Angela María Ospina Arango', role: 'Revisora Fiscal' }],
+        },
+      ],
+    },
     documents: {
       title: 'Documentos y reportes',
       body: 'Estamos preparando estos documentos. Iremos publicando más a medida que crecemos.',
       available: [
         { title: 'Políticas de protección de datos personales', href: '/documents/politica-proteccion-datos.pdf' },
         { title: 'Estatutos de la fundación', href: '/documents/estatutos.pdf' },
+        { title: 'Certificado de existencia y representación legal (marzo de 2026)', href: '/documents/certificado-existencia.pdf' },
+        { title: 'RUT', href: '/documents/rut.pdf' },
+        { title: 'Reglamento y principios del voluntariado', href: '/documents/reglamento-voluntariado.pdf' },
       ],
       upcoming: ['Informe anual de actividades', 'Reporte de uso de donaciones', 'Políticas de protección infantil'],
       upcomingLabel: 'Próximamente',
@@ -345,6 +368,12 @@ export default {
       successBody: 'Recibimos tu mensaje y te responderemos en los próximos días hábiles.',
       sendAnother: 'Enviar otro mensaje',
       error: 'Hubo un problema al enviar tu mensaje. Por favor intenta de nuevo.',
+      privacy: {
+        before: 'Al enviar este formulario, aceptas que usemos tus datos solo para responderte, según nuestra ',
+        link: 'política de protección de datos',
+        after: '.',
+        href: '/documents/politica-proteccion-datos.pdf',
+      },
     },
     infoTitle: 'Información de contacto',
     infoIntro: 'O contáctanos directamente:',

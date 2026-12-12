@@ -94,7 +94,7 @@ export default {
         { title: 'Homework support', body: 'Help with homework and school subjects.', photo: '/images/carta.jpg', alt: 'A child writing' },
         { title: 'Sports workshops', body: 'Movement, fair play, and teamwork.', photo: '/images/dona6.jpg', alt: 'Children playing a game outdoors' },
         { title: 'Talks with professionals', body: 'People who share their experience and open new horizons.', photo: '/images/vol5.jpg', alt: 'A group of children in an activity' },
-        { title: 'Parenting school', body: "Spaces that help families support their children's growth.", photo: '/images/dona5.jpg', alt: 'Families and children around a table' },
+        { title: 'Supporting families', body: "Spaces that help families support their children's growth.", photo: '/images/dona5.jpg', alt: 'Families and children around a table' },
         { title: 'Trips & outings', body: 'Discovering new places and sharing experiences as a group.', photo: '/images/dona2.jpg', alt: 'A group walk through the neighborhood' },
       ],
     },
@@ -306,12 +306,35 @@ export default {
         'Simple surveys and close follow-up',
       ],
     },
+    governance: {
+      title: 'Who runs the foundation',
+      body: 'Fundación Nayuve is a non-profit organization, tax ID (NIT) 902.038.947-6, registered with the Pereira Chamber of Commerce on 20 February 2026.',
+      groups: [
+        {
+          title: 'Board of Directors',
+          note: 'Term 2026–2028',
+          people: [
+            { name: 'Bianca Maria Wilk', role: 'President and Legal Representative' },
+            { name: 'Natalia Andrea Neira Ochoa', role: 'Vice President, Secretary and Alternate Legal Representative' },
+            { name: 'Carlos Andrés Saavedra Jaramillo', role: 'Board Member and Treasurer' },
+          ],
+        },
+        {
+          title: 'Statutory auditor',
+          note: 'Certified public accountant',
+          people: [{ name: 'Angela María Ospina Arango', role: 'Statutory Auditor' }],
+        },
+      ],
+    },
     documents: {
       title: 'Documents & reports',
       body: 'We’re preparing these documents and will publish more as we grow.',
       available: [
         { title: 'Personal data protection policy', href: '/documents/politica-proteccion-datos.pdf' },
         { title: 'Foundation bylaws', href: '/documents/estatutos.pdf' },
+        { title: 'Certificate of existence and legal representation (March 2026)', href: '/documents/certificado-existencia.pdf' },
+        { title: 'Tax registration (RUT)', href: '/documents/rut.pdf' },
+        { title: 'Volunteer rules and principles', href: '/documents/reglamento-voluntariado.pdf' },
       ],
       upcoming: ['Annual activity report', 'Donation usage report', 'Child protection policies'],
       upcomingLabel: 'Coming soon',
@@ -345,6 +368,12 @@ export default {
       successBody: 'We received your message and will reply within the next business days.',
       sendAnother: 'Send another message',
       error: 'There was a problem sending your message. Please try again.',
+      privacy: {
+        before: 'By sending this form, you agree that we use your details only to reply to you, as described in our ',
+        link: 'data protection policy',
+        after: ' (in Spanish).',
+        href: '/documents/politica-proteccion-datos.pdf',
+      },
     },
     infoTitle: 'Contact information',
     infoIntro: 'Or reach us directly:',
