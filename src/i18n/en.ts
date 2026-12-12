@@ -31,9 +31,9 @@ export default {
   },
   home: {
     hero: {
-      title: 'Growing through play, believing in themselves',
-      titleBefore: 'Growing through play, believing in ',
-      titleEmphasis: 'themselves.',
+      title: 'Room to play is room to grow',
+      titleBefore: 'Room to play is room to ',
+      titleEmphasis: 'grow.',
       body: "In Pereira, children find a place to play, learn, and discover what they're capable of.",
       ctaVolunteer: 'Volunteer',
       ctaDonate: 'Donate',
