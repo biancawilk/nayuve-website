@@ -59,7 +59,7 @@ export default {
         once: [
           { amount: 10000, photo: '/images/dona5.jpg', body: 'Ayuda a cubrir la merienda de los 15 niños en una actividad.' },
           { amount: 50000, photo: '/images/vol3.jpg', body: 'Ayuda a comprar los útiles escolares que necesitan para aprender.' },
-          { amount: 200000, photo: '/images/vol6.jpg', body: 'Ayuda a hacer posible una salida en grupo: el bus para ir de caminata o a la piscina.' },
+          { amount: 200000, photo: '/images/piscina.jpg', body: 'Ayuda a hacer posible una salida en grupo: el bus para ir de caminata o a la piscina.' },
         ],
         monthly: [
           { amount: 10000, photo: '/images/dona5.jpg', body: 'Ayuda a mantener las meriendas en nuestras actividades.' },
@@ -76,7 +76,7 @@ export default {
         { title: 'Una niñez sin afán', body: 'Tiempo para jugar, imaginar y ser niños.', photo: '/images/dona1.jpg', alt: 'Figura de plastilina en la mano de un niño' },
         { title: 'Habilidades para la vida', body: 'Aprenden a crear, a resolver y a trabajar en equipo.', photo: '/images/origami.jpg', alt: 'Niños haciendo origami' },
         { title: 'Creer en sí mismos', body: 'Descubren de lo que son capaces.', photo: '/images/vol2.jpg', alt: 'Un niño muestra su creación en plastilina' },
-        { title: 'Un lugar seguro para ser', body: 'Un espacio donde pueden ser ellos mismos.', photo: '/images/vol1.jpg', alt: 'Una niña pequeña dibujando' },
+        { title: 'Un lugar seguro para ser', body: 'Un espacio donde pueden ser ellos mismos.', photo: '/images/caminando.jpg', alt: 'Tres niñas caminan de la mano por el parque' },
       ],
     },
     programs: {
@@ -86,7 +86,7 @@ export default {
       items: [
         { title: 'Talleres y juegos educativos', body: 'Aprender jugando: creatividad, lógica y trabajo en equipo.', photo: '/images/jenga.jpg', alt: 'Niños jugando jenga' },
         { title: 'Apoyo en materias escolares', body: 'Acompañamiento con las tareas y materias del colegio.', photo: '/images/carta.jpg', alt: 'Un niño escribiendo' },
-        { title: 'Talleres deportivos', body: 'Movimiento, juego limpio y trabajo en equipo.', photo: '/images/dona6.jpg', alt: 'Niños en un juego al aire libre' },
+        { title: 'Talleres deportivos', body: 'Movimiento, juego limpio y trabajo en equipo.', photo: '/images/voley-playa.jpg', alt: 'Un joven saca en una cancha de vóleibol de arena' },
         { title: 'Charlas con profesionales', body: 'Personas que comparten su experiencia y abren nuevos horizontes.', photo: '/images/vol5.jpg', alt: 'Grupo de niños en una actividad' },
         { title: 'Acompañamiento a familias', body: 'Espacios para que las familias acompañen el crecimiento de sus hijas e hijos.', photo: '/images/dona5.jpg', alt: 'Familias y niños alrededor de una mesa' },
         { title: 'Paseos y salidas recreativas', body: 'Conocer nuevos lugares y vivir experiencias en grupo.', photo: '/images/dona2.jpg', alt: 'Paseo en grupo por el barrio' },
@@ -275,6 +275,7 @@ export default {
     },
     governance: {
       title: 'Quién dirige la fundación',
+      photo: { src: '/images/equipo.jpg', alt: 'El equipo de Nayuve con camisetas azules en una cancha de arena', caption: 'Equipo' },
       body: 'La Fundación Nayuve es una entidad sin ánimo de lucro, con NIT 902.038.947-6, inscrita en la Cámara de Comercio de Pereira el 20 de febrero de 2026.',
       groups: [
         {

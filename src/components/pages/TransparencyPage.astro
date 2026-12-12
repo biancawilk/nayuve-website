@@ -83,9 +83,17 @@ const trackingIcons = ['calendar', 'users', 'chat', 'check-circle'] as const;
 
   <!-- Who runs the foundation: Board and statutory auditor -->
   <section class="mx-auto flex max-w-5xl flex-col gap-8 px-4 pt-20 sm:px-6">
-    <div class="flex max-w-2xl flex-col gap-4">
-      <SectionHeading title={p.governance.title} />
-      <p class="text-lg leading-relaxed text-body">{p.governance.body}</p>
+    <div class="grid items-center gap-8 md:grid-cols-[1fr_1fr]">
+      <div class="flex flex-col gap-4">
+        <SectionHeading title={p.governance.title} />
+        <p class="text-lg leading-relaxed text-body">{p.governance.body}</p>
+      </div>
+      <figure class="flex flex-col gap-2">
+        <div class="photo-grade aspect-[4/3] overflow-hidden rounded-card">
+          <img src={p.governance.photo.src} alt={p.governance.photo.alt} loading="lazy" class="h-full w-full object-cover" />
+        </div>
+        <figcaption class="text-sm font-semibold text-sun-text">{p.governance.photo.caption}</figcaption>
+      </figure>
     </div>
     <div class="grid gap-5 lg:grid-cols-[2fr_1fr]">
       {

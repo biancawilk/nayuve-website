@@ -59,7 +59,7 @@ export default {
         once: [
           { amount: 5, photo: '/images/dona5.jpg', body: 'Helps cover snacks for all 15 children at one activity.' },
           { amount: 15, photo: '/images/vol3.jpg', body: 'Helps buy the school supplies they need to learn.' },
-          { amount: 50, photo: '/images/vol6.jpg', body: 'Helps make a group outing possible: a bus to go hiking or to the pool.' },
+          { amount: 50, photo: '/images/piscina.jpg', body: 'Helps make a group outing possible: a bus to go hiking or to the pool.' },
         ],
         monthly: [
           { amount: 5, photo: '/images/dona5.jpg', body: 'Helps keep snacks coming at our regular activities.' },
@@ -76,7 +76,7 @@ export default {
         { title: 'A childhood without rush', body: 'Time to play, imagine, and simply be kids.', photo: '/images/dona1.jpg', alt: "A clay figure in a child's hand" },
         { title: 'Skills for life', body: 'They learn to create, solve problems, and work as a team.', photo: '/images/origami.jpg', alt: 'Children making origami' },
         { title: 'Believing in themselves', body: 'They discover what they are capable of.', photo: '/images/vol2.jpg', alt: 'A child shows their clay creation' },
-        { title: 'A safe place to be', body: 'A space where they can be themselves.', photo: '/images/vol1.jpg', alt: 'A little girl drawing' },
+        { title: 'A safe place to be', body: 'A space where they can be themselves.', photo: '/images/caminando.jpg', alt: 'Three girls walking hand in hand through the park' },
       ],
     },
     programs: {
@@ -86,7 +86,7 @@ export default {
       items: [
         { title: 'Educational workshops & games', body: 'Learning through play: creativity, logic, and teamwork.', photo: '/images/jenga.jpg', alt: 'Children playing jenga' },
         { title: 'Homework support', body: 'Help with homework and school subjects.', photo: '/images/carta.jpg', alt: 'A child writing' },
-        { title: 'Sports workshops', body: 'Movement, fair play, and teamwork.', photo: '/images/dona6.jpg', alt: 'Children playing a game outdoors' },
+        { title: 'Sports workshops', body: 'Movement, fair play, and teamwork.', photo: '/images/voley-playa.jpg', alt: 'A young person serving on a beach volleyball court' },
         { title: 'Talks with professionals', body: 'People who share their experience and open new horizons.', photo: '/images/vol5.jpg', alt: 'A group of children in an activity' },
         { title: 'Supporting families', body: "Spaces that help families support their children's growth.", photo: '/images/dona5.jpg', alt: 'Families and children around a table' },
         { title: 'Trips & outings', body: 'Discovering new places and sharing experiences as a group.', photo: '/images/dona2.jpg', alt: 'A group walk through the neighborhood' },
@@ -275,6 +275,7 @@ export default {
     },
     governance: {
       title: 'Who runs the foundation',
+      photo: { src: '/images/equipo.jpg', alt: 'The Nayuve team in blue T-shirts on a sand court', caption: 'Team' },
       body: 'Fundación Nayuve is a non-profit organization, tax ID (NIT) 902.038.947-6, registered with the Pereira Chamber of Commerce on 20 February 2026.',
       groups: [
         {
