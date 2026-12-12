@@ -14,6 +14,8 @@ const frequencies = ['once', 'monthly'] as const;
 // The middle tier is pre-selected, as on the Marie Curie page.
 const defaultIndex = 1;
 
+// A code like "COP " is too wide next to the big numbers on the tiles, so there it goes on its own line.
+const longCurrency = d.currency.trim().length > 1;
 const formatAmount = (n: number) => `${d.currency}${new Intl.NumberFormat(d.locale).format(n)}`;
 const defaultAmount = formatAmount(d.tiers.once[defaultIndex].amount);
 const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d.messageOnce.replace('{amount}', defaultAmount))}`;
@@ -67,7 +69,8 @@ const defaultHref = `${contactHref}?motivo=donate&mensaje=${encodeURIComponent(d
               <input type="radio" name={`amount-${f}`} value={tier.amount} checked={i === defaultIndex} class="sr-only" />
               <img src={tier.photo} alt="" loading="lazy" class="h-28 w-full rounded-2xl object-cover sm:h-36" />
               <span class="px-2 font-heading text-2xl font-extrabold leading-none text-royal-dark sm:text-4xl">
-                {formatAmount(tier.amount)}
+                {longCurrency && <span class="mb-1 block font-sans text-xs font-bold tracking-wider">{d.currency.trim()}</span>}
+                {longCurrency ? new Intl.NumberFormat(d.locale).format(tier.amount) : formatAmount(tier.amount)}
                 {f === 'monthly' && <span class="font-sans text-sm font-bold"> / {d.perMonth}</span>}
               </span>
               <span class="px-2 pb-2 text-sm leading-snug text-body">{tier.body}</span>

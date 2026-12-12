@@ -229,11 +229,11 @@ export default {
     },
     howItWorks: {
       title: '¿Cómo funciona?',
-      body: 'Por ahora coordinamos cada donación directamente contigo, para asegurar que llegue donde más se necesita.',
+      body: 'Puedes donar en línea en pocos minutos, o escribirnos si prefieres coordinarlo con nosotros.',
       steps: [
-        { title: 'Completa el formulario', body: 'Cuéntanos cómo quieres ayudar.' },
-        { title: 'Te contactamos', body: 'Conversamos para coordinar los detalles.' },
-        { title: 'Tu donación llega a los niños', body: 'Te informamos cómo se utilizó tu aporte.' },
+        { title: 'Elige tu aporte', body: 'Escoge un monto o escribe el tuyo.' },
+        { title: 'Paga de forma segura', body: 'Con Wompi, la pasarela de pagos de Bancolombia.' },
+        { title: 'Tu donación llega a las niñas y niños', body: 'Te contamos cómo se usó tu aporte.' },
       ],
       cta: 'Contactar para donar',
       photo: { src: '/images/vol3.jpg', caption: 'Materiales donados por la comunidad' },
